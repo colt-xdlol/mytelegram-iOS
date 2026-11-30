@@ -57,6 +57,15 @@ jobs:
           build --//Telegram:disableProvisioningProfiles
           build --features=disable_legacy_signing
           EOF
+          python3 - <<'PY'
+          from pathlib import Path
+          rules = Path("build-system/bazel-rules/rules_apple/apple/internal/ios_rules.bzl")
+          source = rules.read_text()
+          old = "if platform_prerequisites.platform.is_device:\n        processor_partials.append(\n            partials.provisioning_profile_partial("
+          new = "if platform_prerequisites.platform.is_device and \"disable_legacy_signing\" not in platform_prerequisites.features:\n        processor_partials.append(\n            partials.provisioning_profile_partial("
+          assert source.count(old) == 6, "Unexpected rules_apple version"
+          rules.write_text(source.replace(old, new))
+          PY
 
       - name: Build device IPA with Bazel
         working-directory: /Users/Shared/telegram-ios
