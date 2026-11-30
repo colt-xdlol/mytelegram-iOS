@@ -85,6 +85,18 @@ jobs:
             "$GITHUB_WORKSPACE/build/artifacts/AstraGram-AltStore.ipa"
           unzip -t "$GITHUB_WORKSPACE/build/artifacts/AstraGram-AltStore.ipa"
 
+      - name: Verify custom server protocol compatibility
+        working-directory: /Users/Shared/telegram-ios
+        run: |
+          set -euo pipefail
+          python3 -u build-system/Make/Make.py \
+            --cacheDir="$RUNNER_TEMP/telegram-bazel-cache" \
+            --bazelArguments="--test_filter=CustomServerCompatibilityTests --test_output=errors" \
+            test \
+            --configurationPath=build-system/appstore-configuration.json \
+            --codesigningInformationPath=build-system/fake-codesigning \
+            --target=//submodules/TelegramApi:TelegramApiTests
+
       - name: Upload IPA
         uses: actions/upload-artifact@v4
         with:

@@ -38,6 +38,15 @@ static bool TLKindIsScalar(TLFieldKind kind) {
 }
 
 static const TLConstructorInfo *_Nullable TLLookupConstructor(int32_t constructorId) {
+    // The custom server still emits these layer-224 constructors. Their newer
+    // counterparts add only optional fields; unset fields keep the same payload.
+    switch ((uint32_t)constructorId) {
+        case 0x1b97dd66: constructorId = (int32_t)0xddb5ab75; break; // messageReplyHeader
+        case 0x3bd4b7c2: constructorId = (int32_t)0x75c1ad70; break; // inputReplyToMessage
+        case 0x96eaa5eb: constructorId = (int32_t)0x60fe3294; break; // draftMessage
+        case 0xe4e0b29d: constructorId = (int32_t)0xc4c4dd40; break; // channelFull
+        default: break;
+    }
     return TLApiConstructorWithId(constructorId);
 }
 
@@ -510,8 +519,19 @@ static void TLAbortMissingField(const TLConstructorInfo *info, const TLFieldInfo
 
 void TLSerialize(TLObject *object, TLWriter *writer, bool boxed) {
     const TLConstructorInfo *info = object->_tl_info;
+    uint32_t wireId = info->constructorId;
+    uint32_t unsupportedFlags = 0;
+    switch (wireId) {
+        case 0xfef48f62: wireId = 0x545cd15a; unsupportedFlags = 1u << 23; break;
+        case 0xb106e66c: wireId = 0x51e842e1; unsupportedFlags = 1u << 23; break;
+        case 0xad0fa15c: wireId = 0x54ae308e; unsupportedFlags = 1u << 9; break;
+        case 0x75c1ad70: wireId = 0x3bd4b7c2; unsupportedFlags = 1u << 8; break;
+        default: break;
+    }
+    // Keep the ordinary message/quote text and entities as the fallback. The
+    // layer-224 session service cannot decode the optional rich-text extension.
     if (boxed) {
-        TLWriteInt32(writer, (int32_t)info->constructorId);
+        TLWriteInt32(writer, (int32_t)wireId);
     }
     if (info->fieldCount == 0) {
         return;
@@ -523,7 +543,7 @@ void TLSerialize(TLObject *object, TLWriter *writer, bool boxed) {
         const char *slot = base + info->fields[i].offset;
         if (field->flagsFieldIndex >= 0) {
             uint32_t flags = *(const uint32_t *)(base + info->fields[field->flagsFieldIndex].offset);
-            if ((flags & (1u << field->flagBit)) == 0) {
+            if (((flags & ~unsupportedFlags) & (1u << field->flagBit)) == 0) {
                 continue;
             }
             bool isPresent = TLKindIsScalar(field->kind) ? (present & (1ull << field->presenceBit)) != 0 : *(id const *)slot != nil;
@@ -533,7 +553,11 @@ void TLSerialize(TLObject *object, TLWriter *writer, bool boxed) {
         }
         switch (field->kind) {
             case TLFieldKindInt32:
-                TLWriteRaw(writer, slot, 4);
+                if (unsupportedFlags != 0 && i == 0) {
+                    TLWriteInt32(writer, (int32_t)(*(const uint32_t *)slot & ~unsupportedFlags));
+                } else {
+                    TLWriteRaw(writer, slot, 4);
+                }
                 break;
             case TLFieldKindInt64:
             case TLFieldKindDouble:
