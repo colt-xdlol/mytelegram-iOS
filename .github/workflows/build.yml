@@ -2,13 +2,21 @@ name: Build IPA
 
 on:
   workflow_dispatch:
+    inputs:
+      runner:
+        description: macOS runner
+        type: choice
+        default: xcode-27
+        options:
+          - xcode-27
+          - macos-latest
 
 permissions:
   contents: read
 
 jobs:
   build:
-    runs-on: xcode-27
+    runs-on: ${{ inputs.runner || 'xcode-27' }}
     timeout-minutes: 360
     defaults:
       run:
