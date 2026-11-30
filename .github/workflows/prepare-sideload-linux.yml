@@ -25,7 +25,13 @@ jobs:
       - name: Install metadata signing tool
         run: |
           sudo apt-get update
-          sudo apt-get install --yes ldid
+          sudo apt-get install --yes build-essential pkg-config libplist-dev libssl-dev
+          git init "$RUNNER_TEMP/ldid"
+          git -C "$RUNNER_TEMP/ldid" remote add origin https://github.com/ProcursusTeam/ldid.git
+          git -C "$RUNNER_TEMP/ldid" fetch --depth=1 origin 18255c55405ab1702d8677bf42018eadc76e0b87
+          git -C "$RUNNER_TEMP/ldid" checkout --detach FETCH_HEAD
+          make -C "$RUNNER_TEMP/ldid" -j2 VERSION=2.1.5-procursus8
+          echo "$RUNNER_TEMP/ldid" >> "$GITHUB_PATH"
       - name: Download compiled IPA
         uses: actions/download-artifact@v4
         with:
