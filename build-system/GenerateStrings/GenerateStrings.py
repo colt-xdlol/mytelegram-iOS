@@ -445,6 +445,15 @@ static NSString * _Nonnull getPluralizationSuffix(uint32_t lc, int32_t value) {
     }
 }
 
+static NSString * _Nonnull appBrandedString(NSString * _Nonnull value) {
+    static NSRegularExpression *brandRegex = nil;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        brandRegex = [NSRegularExpression regularExpressionWithPattern:@"(?<![A-Za-z0-9_./@])(?:Telegram|TestGram)(?![A-Za-z0-9_./])" options:0 error:nil];
+    });
+    return [brandRegex stringByReplacingMatchesInString:value options:0 range:NSMakeRange(0, value.length) withTemplate:@"AstraGram"];
+}
+
 static NSString * _Nonnull getSingle(_PresentationStrings * _Nullable strings, NSString * _Nonnull key,
     bool * _Nullable isFound) {
     NSString *result = nil;
@@ -484,7 +493,7 @@ static NSString * _Nonnull getSingle(_PresentationStrings * _Nullable strings, N
             *isFound = true;
         }
     }
-    return result;
+    return appBrandedString(result);
 }
 
 static NSString * _Nonnull getSingleIndirect(_PresentationStrings * _Nonnull strings, uint32_t keyId) {
