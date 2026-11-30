@@ -49,6 +49,15 @@ jobs:
         working-directory: /Users/Shared/telegram-ios
         run: python3 build-system/Make/ImportCertificates.py --path build-system/fake-codesigning/certs
 
+      - name: Configure unsigned IPA for later signing
+        working-directory: /Users/Shared/telegram-ios
+        run: |
+          cat >> .bazelrc <<'EOF'
+
+          build --//Telegram:disableProvisioningProfiles
+          build --features=disable_legacy_signing
+          EOF
+
       - name: Build device IPA with Bazel
         working-directory: /Users/Shared/telegram-ios
         run: |
