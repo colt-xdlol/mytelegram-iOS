@@ -89,9 +89,12 @@ jobs:
         working-directory: /Users/Shared/telegram-ios
         run: |
           set -euo pipefail
+          cat >> .bazelrc <<'EOF'
+          test --test_filter=CustomServerCompatibilityTests
+          test --test_output=errors
+          EOF
           python3 -u build-system/Make/Make.py \
             --cacheDir="$RUNNER_TEMP/telegram-bazel-cache" \
-            --bazelArguments="--test_filter=CustomServerCompatibilityTests --test_output=errors" \
             test \
             --configurationPath=build-system/appstore-configuration.json \
             --codesigningInformationPath=build-system/fake-codesigning \
