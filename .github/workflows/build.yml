@@ -80,13 +80,15 @@ jobs:
             --buildNumber="$GITHUB_RUN_NUMBER"
           test -s bazel-bin/Telegram/Telegram.ipa
           mkdir -p "$GITHUB_WORKSPACE/build/artifacts"
-          cp bazel-bin/Telegram/Telegram.ipa "$GITHUB_WORKSPACE/build/artifacts/Telegram.ipa"
-          unzip -t "$GITHUB_WORKSPACE/build/artifacts/Telegram.ipa"
+          python3 build-system/Make/PrepareSideload.py \
+            bazel-bin/Telegram/Telegram.ipa \
+            "$GITHUB_WORKSPACE/build/artifacts/AstraGram-AltStore.ipa"
+          unzip -t "$GITHUB_WORKSPACE/build/artifacts/AstraGram-AltStore.ipa"
 
       - name: Upload IPA
         uses: actions/upload-artifact@v4
         with:
           name: iOS-IPA-${{ github.run_number }}
-          path: build/artifacts/Telegram.ipa
+          path: build/artifacts/AstraGram-AltStore.ipa
           if-no-files-found: error
           retention-days: 7
