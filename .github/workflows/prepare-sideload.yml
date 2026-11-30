@@ -1,0 +1,41 @@
+name: Prepare AstraGram for AltStore
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_run:
+        description: Successful Build IPA run ID
+        required: true
+        default: '46422038143'
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  package:
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: build-system/Make/PrepareSideload.py
+          sparse-checkout-cone-mode: false
+      - name: Download compiled IPA
+        uses: actions/download-artifact@v4
+        with:
+          pattern: iOS-IPA-*
+          merge-multiple: true
+          path: input
+          run-id: ${{ inputs.source_run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Preserve App Group and keychain capabilities
+        run: python3 build-system/Make/PrepareSideload.py input/Telegram.ipa output/AstraGram-AltStore.ipa
+      - name: Upload AltStore IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: AstraGram-AltStore-${{ github.run_number }}
+          path: output/AstraGram-AltStore.ipa
+          if-no-files-found: error
+          retention-days: 7
