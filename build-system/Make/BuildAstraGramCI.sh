@@ -20,6 +20,8 @@ assert '"192.168.1.100"' not in source
 print(actual)
 PY
 
+python3 build-system/Make/CheckAppleBuildTools.py
+
 git submodule update --init --recursive
 mkdir -p "$BUILD_ROOT" "$ARTIFACTS_DIR" "$CACHE_DIR"
 rsync -a --exclude=/build/artifacts/ "$SOURCE_ROOT/" "$BUILD_ROOT/"

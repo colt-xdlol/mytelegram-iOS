@@ -37,6 +37,9 @@ jobs:
           sudo xcode-select --switch "$XCODE_PATH"
           xcodebuild -version
 
+      - name: Verify Metal compiler and test simulator
+        run: python3 build-system/Make/CheckAppleBuildTools.py
+
       - name: Verify server IP
         run: |
           python3 - <<'PY'
