@@ -3,6 +3,15 @@
 set -e
 set -x
 
+# Bazel's action environment omits the standard macOS administrative tools.
+export PATH="$PATH:/usr/sbin:/sbin"
+TD_BUILD_JOBS=$(sysctl -n hw.ncpu)
+case "$TD_BUILD_JOBS" in
+  ''|*[!0-9]*|0) echo "Invalid CPU count: $TD_BUILD_JOBS" >&2; exit 1 ;;
+esac
+# The native and iOS compiles run alongside other Bazel actions on CI machines.
+if [ "$TD_BUILD_JOBS" -gt 4 ]; then TD_BUILD_JOBS=4; fi
+
 ARCH="$1"
 
 SOURCE_DIR="$2"
@@ -22,8 +31,10 @@ cd "$BUILD_DIR"
 # Generate source files
 mkdir native-build
 cd native-build
-cmake -DTD_GENERATE_SOURCE_FILES=ON ../td
-cmake --build . -- -j$(sysctl -n hw.ncpu)
+# Upstream invokes ccache by its bare name after CMake finds it outside PATH.
+# Bazel already caches this action, so do not depend on a host ccache launcher.
+cmake -DCCACHE_FOUND:FILEPATH=OFF -DTD_GENERATE_SOURCE_FILES=ON ../td
+cmake --build . -- -j"$TD_BUILD_JOBS"
 cd ..
 
 if [ "$ARCH" = "arm64" ]; then
@@ -53,5 +64,5 @@ echo "set(CMAKE_SYSTEM_NAME Darwin)" >> toolchain.cmake
 echo "set(CMAKE_SYSTEM_PROCESSOR aarch64)" >> toolchain.cmake
 echo "set(CMAKE_C_COMPILER $(xcode-select -p)/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang)" >> toolchain.cmake
 
-cmake -G"Unix Makefiles" -DCMAKE_TOOLCHAIN_FILE=toolchain.cmake -DCMAKE_OSX_SYSROOT=${IOS_SYSROOT[0]} ../td $options
-make tde2e -j$(sysctl -n hw.ncpu)
+cmake -DCCACHE_FOUND:FILEPATH=OFF -G"Unix Makefiles" -DCMAKE_TOOLCHAIN_FILE=toolchain.cmake -DCMAKE_OSX_SYSROOT=${IOS_SYSROOT[0]} ../td $options
+make tde2e -j"$TD_BUILD_JOBS"
