@@ -76,6 +76,7 @@ jobs:
           PY
 
       - name: Build device IPA with Bazel
+        id: build_ipa
         working-directory: /Users/Shared/telegram-ios
         run: |
           set -euo pipefail
@@ -109,9 +110,21 @@ jobs:
             --target=//submodules/TelegramApi:TelegramApiTests
 
       - name: Upload IPA
+        if: ${{ always() && steps.build_ipa.outcome == 'success' }}
         uses: actions/upload-artifact@v4
         with:
           name: iOS-IPA-${{ github.run_number }}
           path: build/artifacts/AstraGram-AltStore.ipa
           if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload protocol test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: protocol-test-report-${{ github.run_number }}
+          path: |
+            /Users/Shared/telegram-ios/bazel-testlogs/submodules/TelegramApi/TelegramApiTests/test.log
+            /Users/Shared/telegram-ios/bazel-testlogs/submodules/TelegramApi/TelegramApiTests/test.xml
+          if-no-files-found: ignore
           retention-days: 7
