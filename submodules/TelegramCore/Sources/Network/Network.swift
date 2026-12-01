@@ -1358,7 +1358,7 @@ public final class Network: NSObject {
     func requestWithAdditionalInfo<T>(_ data: (FunctionDescription, Buffer, DeserializeFunctionResponse<T>), info: NetworkRequestAdditionalInfo, tag: NetworkRequestDependencyTag? = nil, automaticFloodWait: Bool = true, onFloodWaitError: ((String) -> Void)? = nil) -> Signal<NetworkRequestResult<T>, MTRpcError> {
         // These optional layer-232 services are absent on the custom backend.
         // Reject locally so they cannot invalidate a container carrying chat RPCs.
-        if data.0.name == "wallet.getState" || data.0.name == "payments.getCurrencyRates" {
+        if ["wallet.getState", "wallet.tonConnectGetSessions", "payments.getCurrencyRates", "account.getWebBrowserSettings", "messages.getShareThemeBackdrops", "aicompose.getTones", "communities.getJoinedCommunities"].contains(data.0.name) {
             return .fail(MTRpcError(errorCode: 400, errorDescription: "METHOD_NOT_SUPPORTED"))
         }
         let requestService = self.requestService
@@ -1409,7 +1409,7 @@ public final class Network: NSObject {
     func request<T>(_ data: (FunctionDescription, Buffer, DeserializeFunctionResponse<T>), tag: NetworkRequestDependencyTag? = nil, automaticFloodWait: Bool = true, onFloodWaitError: ((String) -> Void)? = nil) -> Signal<T, MTRpcError> {
         // These optional layer-232 services are absent on the custom backend.
         // Reject locally so they cannot invalidate a container carrying chat RPCs.
-        if data.0.name == "wallet.getState" || data.0.name == "payments.getCurrencyRates" {
+        if ["wallet.getState", "wallet.tonConnectGetSessions", "payments.getCurrencyRates", "account.getWebBrowserSettings", "messages.getShareThemeBackdrops", "aicompose.getTones", "communities.getJoinedCommunities"].contains(data.0.name) {
             return .fail(MTRpcError(errorCode: 400, errorDescription: "METHOD_NOT_SUPPORTED"))
         }
         let requestService = self.requestService

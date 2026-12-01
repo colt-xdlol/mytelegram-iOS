@@ -1,0 +1,12 @@
+workflows:
+  astragram-ios:
+    name: AstraGram IPA for AltStore
+    instance_type: mac_mini_m2
+    max_build_duration: 180
+    environment:
+      xcode: "27.1"
+    scripts:
+      - name: Build and verify AstraGram
+        script: bash build-system/Make/BuildAstraGramCI.sh
+    artifacts:
+      - build/artifacts/AstraGram-AltStore.ipa
