@@ -2,9 +2,12 @@ workflows:
   astragram-ios:
     name: AstraGram IPA for AltStore
     instance_type: mac_mini_m2
-    max_build_duration: 180
+    max_build_duration: 120
     environment:
       xcode: "27.1"
+    cache:
+      cache_paths:
+        - $HOME/Library/Caches/AstraGram/bazel
     scripts:
       - name: Build and verify AstraGram
         script: bash build-system/Make/BuildAstraGramCI.sh
