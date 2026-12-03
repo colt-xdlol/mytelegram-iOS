@@ -433,7 +433,7 @@
 "Login.CallRequestState3" = "AstraGram dialed your number\n[Didn't get the code?]";
 "Login.EmailNotConfiguredError" = "An email account is required so that you can send us details about the error.\n\nPlease go to your device‘s settings > Passwords & Accounts > Add account and set up an email account.";
 "Login.EmailCodeSubject" = "%@, no code";
-"Login.EmailCodeBody" = "My phone number is:\n%@\nI can't get an activation code for Telegram.";
+"Login.EmailCodeBody" = "My phone number is:\n%@\nI can't get an activation code for AstraGram.";
 "Login.UnknownError" = "An error occurred, please try again later.";
 "Login.InvalidCodeError" = "Invalid code, please try again.";
 "Login.NetworkError" = "Please check your internet connection and try again.";
@@ -494,8 +494,8 @@
 "Contacts.Title" = "Contacts";
 "Contacts.FailedToSendInvitesMessage" = "An error occurred.";
 "Contacts.AccessDeniedError" = "AstraGram does not have access to your contacts";
-"Contacts.AccessDeniedHelpLandscape" = "Please go to your %@ Settings — Privacy — Contacts.\nThen select ON for Telegram.";
-"Contacts.AccessDeniedHelpPortrait" = "Please go to your %@ Settings — Privacy — Contacts. Then select ON for Telegram.";
+"Contacts.AccessDeniedHelpLandscape" = "Please go to your %@ Settings — Privacy — Contacts.\nThen select ON for AstraGram.";
+"Contacts.AccessDeniedHelpPortrait" = "Please go to your %@ Settings — Privacy — Contacts. Then select ON for AstraGram.";
 "Contacts.AccessDeniedHelpON" = "ON";
 "Contacts.InviteToTelegram" = "Invite to AstraGram";
 "Contacts.InviteFriends" = "Invite Friends";
@@ -533,7 +533,7 @@
 "Conversation.Contact" = "Contact";
 "Conversation.BlockUser" = "Block User";
 "Conversation.UnblockUser" = "Unblock User";
-"Conversation.UnsupportedMedia" = "This message is not supported on your version of Telegram. Update the app to view:\nhttps://telegram.org/update";
+"Conversation.UnsupportedMedia" = "This message is not supported on your version of AstraGram. Update the app to view:\nhttps://telegram.org/update";
 "Conversation.EncryptionWaiting" = "Waiting for %@ to get online...";
 "Conversation.EncryptionProcessing" = "Exchanging encryption keys...";
 "Conversation.EmptyPlaceholder" = "No messages here yet...";
@@ -1042,8 +1042,8 @@
 
 "Settings.PhoneNumber" = "Change Number";
 
-"PhoneNumberHelp.Help" = "You can change your AstraGram number here. Your account and all your cloud data — messages, media, contacts, etc. will be moved to the new number.\n\n**Important:** all your AstraGram contacts will get your **new number** added to their address book, provided they had your old number and you haven't blocked them in Telegram.";
-"PhoneNumberHelp.Alert" = "All your AstraGram contacts will get your new number added to their address book, provided they had your old number and you haven't blocked them in Telegram.";
+"PhoneNumberHelp.Help" = "You can change your AstraGram number here. Your account and all your cloud data — messages, media, contacts, etc. will be moved to the new number.\n\n**Important:** all your AstraGram contacts will get your **new number** added to their address book, provided they had your old number and you haven't blocked them in AstraGram.";
+"PhoneNumberHelp.Alert" = "All your AstraGram contacts will get your new number added to their address book, provided they had your old number and you haven't blocked them in AstraGram.";
 "PhoneNumberHelp.ChangeNumber" = "Change Number";
 
 "ChangePhoneNumberNumber.Title" = "Change Number";
@@ -1055,7 +1055,7 @@
 "ChangePhoneNumberCode.CodePlaceholder" = "Code";
 "ChangePhoneNumberCode.Help" = "We have sent you an SMS with the code";
 "ChangePhoneNumberCode.CallTimer" = "AstraGram will call you in %@";
-"ChangePhoneNumberCode.RequestingACall" = "Requesting a call from Telegram...";
+"ChangePhoneNumberCode.RequestingACall" = "Requesting a call from AstraGram...";
 "ChangePhoneNumberCode.Called" = "AstraGram dialed your number";
 
 "LoginPassword.Title" = "Your Password";
@@ -1208,7 +1208,7 @@
 "SharedMedia.EmptyFilesText" = "You can send and receive\nfiles of any type up to 1.5 GB each\nand access them anywhere.";
 
 "ShareFileTip.Title" = "Sharing Files";
-"ShareFileTip.Text" = "You can share **uncompressed** media files from your Camera Roll here.\n\nTo share files of any other type, open them on your %@ (e.g. in your browser), tap **Open in...** or the action button and choose Telegram.";
+"ShareFileTip.Text" = "You can share **uncompressed** media files from your Camera Roll here.\n\nTo share files of any other type, open them on your %@ (e.g. in your browser), tap **Open in...** or the action button and choose AstraGram.";
 "ShareFileTip.CloseTip" = "Close Tip";
 
 "DialogList.SearchSectionDialogs" = "Chats and Contacts";
@@ -1272,12 +1272,12 @@
 
 "AccessDenied.VideoMicrophone" = "AstraGram needs access to your microphone to record sound in videos recording.\n\nPlease go to Settings > Privacy > Microphone and set AstraGram to ON.";
 
-"AccessDenied.MicrophoneRestricted" = "Microphone access is restricted for Telegram.\n\nPlease go to Settings > General > Restrictions > Microphone and set AstraGram to ON.";
+"AccessDenied.MicrophoneRestricted" = "Microphone access is restricted for AstraGram.\n\nPlease go to Settings > General > Restrictions > Microphone and set AstraGram to ON.";
 
 
 "AccessDenied.Camera" = "AstraGram needs access to your camera to take photos and videos.\n\nPlease go to Settings > Privacy > Camera and set AstraGram to ON.";
 
-"AccessDenied.CameraRestricted" = "Camera access is restricted for Telegram.\n\nPlease go to Settings > General > Restrictions > Camera and set AstraGram to ON.";
+"AccessDenied.CameraRestricted" = "Camera access is restricted for AstraGram.\n\nPlease go to Settings > General > Restrictions > Camera and set AstraGram to ON.";
 
 "AccessDenied.CameraDisabled" = "Camera access is globally restricted on your phone.\n\nPlease go to Settings > General > Restrictions and set Camera to ON";
 
@@ -1285,7 +1285,7 @@
 
 "AccessDenied.SaveMedia" = "AstraGram needs access to your photo library to save photos and videos.\n\nPlease go to Settings > Privacy > Photos and set AstraGram to ON.";
 
-"AccessDenied.PhotosRestricted" = "Photo access is restricted for Telegram.\n\nPlease go to Settings > General > Restrictions > Photos and set AstraGram to ON.";
+"AccessDenied.PhotosRestricted" = "Photo access is restricted for AstraGram.\n\nPlease go to Settings > General > Restrictions > Photos and set AstraGram to ON.";
 
 "AccessDenied.LocationDenied" = "AstraGram needs access to your location so that you can share it with your contacts.\n\nPlease go to Settings > Privacy > Location Services and set AstraGram to ON.";
 
@@ -1429,7 +1429,7 @@
 "Conversation.FileDropbox" = "Dropbox";
 
 "Conversation.FileOpenIn" = "Open in...";
-"Conversation.FileHowToText" = "To share files of any type, open them on your %@ (e.g. in your browser), tap **Open in...** or the action button and choose Telegram.";
+"Conversation.FileHowToText" = "To share files of any type, open them on your %@ (e.g. in your browser), tap **Open in...** or the action button and choose AstraGram.";
 
 "Map.LocationTitle" = "Location";
 "Map.OpenInMaps" = "Open in Maps";
@@ -2150,7 +2150,7 @@
 "Login.CodeSentCall" = "We are calling your phone to dictate a code.";
 
 "Login.WillSendSms" = "You can request an SMS in %@";
-"Login.SmsRequestState2" = "Requesting an SMS from Telegram...";
+"Login.SmsRequestState2" = "Requesting an SMS from AstraGram...";
 "Login.SmsRequestState3" = "AstraGram sent you an SMS\n[Didn't get the code?]";
 
 "CancelResetAccount.Title" = "Cancel Account Reset";
@@ -3260,7 +3260,7 @@ Unused sets are archived when you add more.";
 "AuthSessions.Sessions" = "Sessions";
 "AuthSessions.LoggedIn" = "Websites";
 "AuthSessions.LogOutApplications" = "Disconnect All Websites";
-"AuthSessions.LogOutApplicationsHelp" = "You can log in on websites that support signing in with Telegram.";
+"AuthSessions.LogOutApplicationsHelp" = "You can log in on websites that support signing in with AstraGram.";
 "AuthSessions.LoggedInWithTelegram" = "CONNECTED WEBSITES";
 "AuthSessions.LogOut" = "Disconnect";
 "AuthSessions.Message" = "You allowed this bot to message you when you logged in on %@.";
@@ -3334,7 +3334,7 @@ Unused sets are archived when you add more.";
 
 "Login.TermsOfService.ProceedBot" = "Please agree and proceed to %@.";
 
-"Login.TermsOfServiceSignupDecline" = "We're very sorry, but this means you can't sign up for Telegram.\n\nUnlike others, we don't use your data for ad targeting or other commercial purposes. AstraGram only stores the information it needs to function as a feature-rich cloud service. You can adjust how we use your data (e.g., delete synced contacts) in Privacy & Security settings.\n\nBut if you're generally not OK with AstraGram's modest needs, it won't be possible for us to provide this service.";
+"Login.TermsOfServiceSignupDecline" = "We're very sorry, but this means you can't sign up for AstraGram.\n\nUnlike others, we don't use your data for ad targeting or other commercial purposes. AstraGram only stores the information it needs to function as a feature-rich cloud service. You can adjust how we use your data (e.g., delete synced contacts) in Privacy & Security settings.\n\nBut if you're generally not OK with AstraGram's modest needs, it won't be possible for us to provide this service.";
 
 "UserInfo.BotPrivacy" = "Privacy Policy";
 
@@ -3388,7 +3388,7 @@ Unused sets are archived when you add more.";
 "Passport.PasswordPlaceholder" = "Enter your password";
 "Passport.InvalidPasswordError" = "Invalid password. Please try again.";
 "Passport.FloodError" = "Limit exceeded. Please try again later.";
-"Passport.UpdateRequiredError" = "Sorry, your AstraGram app is out of date and can’t handle this request. Please update Telegram.";
+"Passport.UpdateRequiredError" = "Sorry, your AstraGram app is out of date and can’t handle this request. Please update AstraGram.";
 
 "Passport.ForgottenPassword" = "Forgotten Password";
 "Passport.PasswordReset" = "All documents uploaded to your AstraGram Passport will be lost. You will be able to upload new documents.";
@@ -3513,14 +3513,14 @@ Unused sets are archived when you add more.";
 
 "Passport.Phone.Title" = "Phone Number";
 "Passport.Phone.UseTelegramNumber" = "Use %@";
-"Passport.Phone.UseTelegramNumberHelp" = "Use the same phone number as on Telegram.";
+"Passport.Phone.UseTelegramNumberHelp" = "Use the same phone number as on AstraGram.";
 "Passport.Phone.EnterOtherNumber" = "OR ENTER NEW PHONE NUMBER";
 "Passport.Phone.Help" = "Note: You will receive a confirmation code on the phone number you provide.";
 "Passport.Phone.Delete" = "Delete Phone Number";
 
 "Passport.Email.Title" = "Email";
 "Passport.Email.UseTelegramEmail" = "Use %@";
-"Passport.Email.UseTelegramEmailHelp" = "Use the same address as on Telegram.";
+"Passport.Email.UseTelegramEmailHelp" = "Use the same address as on AstraGram.";
 "Passport.Email.EnterOtherEmail" = "OR ENTER NEW EMAIL ADDRESS";
 "Passport.Email.EmailPlaceholder" = "Enter your email address";
 "Passport.Email.Help" = "Note: You will receive a confirmation code to the email address you provide.";
@@ -4000,7 +4000,7 @@ Unused sets are archived when you add more.";
 
 "AttachmentMenu.WebSearch" = "Web Search";
 
-"Conversation.UnsupportedMediaPlaceholder" = "This message is not supported on your version of Telegram. Please update to the latest version.";
+"Conversation.UnsupportedMediaPlaceholder" = "This message is not supported on your version of AstraGram. Please update to the latest version.";
 "Conversation.UpdateTelegram" = "UPDATE TELEGRAM";
 "Conversation.UnsupportedMedia.Title" = "Unsupported message";
 "Conversation.UnsupportedMedia.Text" = "Update AstraGram to view this message";
@@ -4014,7 +4014,7 @@ Unused sets are archived when you add more.";
 "Contacts.SortedByName" = "Sorted by Name";
 "Contacts.SortedByPresence" = "Sorted by Last Seen Time";
 
-"NotificationSettings.ContactJoinedInfo" = "Receive push notifications when one of your contacts becomes available on Telegram.";
+"NotificationSettings.ContactJoinedInfo" = "Receive push notifications when one of your contacts becomes available on AstraGram.";
 
 "GroupInfo.Permissions" = "Permissions";
 "GroupInfo.Permissions.Title" = "Permissions";
@@ -4440,14 +4440,14 @@ Unused sets are archived when you add more.";
 "ChatList.ClearChatConfirmation" = "Are you sure you want to delete all\nmessages in the chat with %@?";
 
 "Settings.CheckPhoneNumberTitle" = "Is %@ still your number?";
-"Settings.CheckPhoneNumberText" = "Keep your number up to date to ensure you can always log in to Telegram. [Learn more]()";
+"Settings.CheckPhoneNumberText" = "Keep your number up to date to ensure you can always log in to AstraGram. [Learn more]()";
 "Settings.KeepPhoneNumber" = "Keep %@";
 "Settings.ChangePhoneNumber" = "Change Number";
 "Settings.CheckPhoneNumberFAQAnchor" = "q-i-have-a-new-phone-number-what-do-i-do";
 
 "Undo.ChatDeletedForBothSides" = "Chat deleted for both sides";
 
-"AppUpgrade.Running" = "Optimizing Telegram...
+"AppUpgrade.Running" = "Optimizing AstraGram...
 This may take a while, depending on the size of the database. Please keep the app open until the process is finished.
 
 Sorry for the inconvenience.";
@@ -4511,7 +4511,7 @@ Sorry for the inconvenience.";
 
 "Privacy.AddNewPeer" = "Add Users or Groups";
 "PrivacyPhoneNumberSettings.WhoCanSeeMyPhoneNumber" = "WHO CAN SEE MY PHONE NUMBER";
-"PrivacyPhoneNumberSettings.CustomHelp" = "Users who already have your number saved in the contacts will also see it on Telegram.";
+"PrivacyPhoneNumberSettings.CustomHelp" = "Users who already have your number saved in the contacts will also see it on AstraGram.";
 "PrivacyPhoneNumberSettings.CustomDisabledHelp" = "Users who add your number to their contacts will see it on AstraGram only if they are your contacts.";
 
 "PrivacyPhoneNumberSettings.DiscoveryHeader" = "WHO CAN FIND ME BY MY NUMBER";
@@ -6679,7 +6679,7 @@ Sorry for the inconvenience.";
 "Privacy.PaymentsClear.AllInfoCleared" = "Payment and shipping info cleared.";
 
 "Settings.Tips" = "AstraGram Features";
-"Settings.TipsUsername" = "TelegramTips";
+"Settings.TipsUsername" = "AstraGramTips";
 
 "Calls.NoVoiceAndVideoCallsPlaceholder" = "Your recent voice and video calls will appear here.";
 "Calls.StartNewCall" = "Start New Call";
@@ -6961,7 +6961,7 @@ Sorry for the inconvenience.";
 
 "SponsoredMessageMenu.Info" = "What are sponsored\nmessages?";
 "SponsoredMessageInfoScreen.Title" = "What are sponsored messages?";
-"SponsoredMessageInfoScreen.MarkdownText" = "Unlike other apps, AstraGram never uses your private data to target ads. [Learn more in the Privacy Policy](https://telegram.org/privacy#5-6-no-ads-based-on-user-data)\nYou are seeing this message only because someone chose this public one-to many channel as a space to promote their messages. This means that no user data is mined or analyzed to display ads, and every user viewing a channel on AstraGram sees the same sponsored message.\n\nUnline other apps, AstraGram doesn't track whether you tapped on a sponsored message and doesn't profile you based on your activity. We also prevent external links in sponsored messages to ensure that third parties can't spy on our users. We believe that everyone has the right to privacy, and technological platforms should respect that.\n\nTelegram offers free and unlimited service to hundreds of millions of users, which involves significant server and traffic costs. In order to remain independent and stay true to its values, AstraGram developed a paid tool to promote messages with user privacy in mind. We welcome responsible adverticers at:\n[url]\nAds should no longer be synonymous with abuse of user privacy. Let us redefine how a tech compony should operate — together.";
+"SponsoredMessageInfoScreen.MarkdownText" = "Unlike other apps, AstraGram never uses your private data to target ads. [Learn more in the Privacy Policy](https://telegram.org/privacy#5-6-no-ads-based-on-user-data)\nYou are seeing this message only because someone chose this public one-to many channel as a space to promote their messages. This means that no user data is mined or analyzed to display ads, and every user viewing a channel on AstraGram sees the same sponsored message.\n\nUnline other apps, AstraGram doesn't track whether you tapped on a sponsored message and doesn't profile you based on your activity. We also prevent external links in sponsored messages to ensure that third parties can't spy on our users. We believe that everyone has the right to privacy, and technological platforms should respect that.\n\nAstraGram offers free and unlimited service to hundreds of millions of users, which involves significant server and traffic costs. In order to remain independent and stay true to its values, AstraGram developed a paid tool to promote messages with user privacy in mind. We welcome responsible adverticers at:\n[url]\nAds should no longer be synonymous with abuse of user privacy. Let us redefine how a tech compony should operate — together.";
 "SponsoredMessageInfo.Action" = "Learn More";
 "SponsoredMessageInfo.Url" = "https://telegram.org/ads";
 
@@ -7460,7 +7460,7 @@ Sorry for the inconvenience.";
 "Attachment.DeselectedItems_1" = "%@ item deselected";
 "Attachment.DeselectedItems_any" = "%@ items deselected";
 
-"PrivacyPhoneNumberSettings.CustomPublicLink" = "Users who have your number saved in their contacts will also see it on Telegram.\n\nThis public link opens a chat with you:\n[https://t.me/%@]()";
+"PrivacyPhoneNumberSettings.CustomPublicLink" = "Users who have your number saved in their contacts will also see it on AstraGram.\n\nThis public link opens a chat with you:\n[https://t.me/%@]()";
 
 "DownloadList.DownloadingHeader" = "Downloading";
 "DownloadList.DownloadedHeader" = "Recently Downloaded";
@@ -7490,7 +7490,7 @@ Sorry for the inconvenience.";
 "LiveStream.Watching" = "watching";
 
 "LiveStream.NoSignalAdminText" = "Oops! AstraGram doesn't see any stream\ncoming from your streaming app.\n\nPlease make sure you entered the right Server\nURL and Stream Key in your app.";
-"LiveStream.NoSignalUserText" = "%@ is currently not broadcasting live\nstream data to Telegram.";
+"LiveStream.NoSignalUserText" = "%@ is currently not broadcasting live\nstream data to AstraGram.";
 
 "LiveStream.ViewCredentials" = "View Stream Key";
 
@@ -7779,7 +7779,7 @@ Sorry for the inconvenience.";
 "Premium.ChatManagementStandaloneInfo" = "Subscribers of **AstraGram Premium** can set the default folder, auto-archive and hide new chats from non-contacts.";
 
 "Premium.Badge" = "Profile Badge";
-"Premium.BadgeInfo" = "A badge next to your name showing that you are helping support Telegram.";
+"Premium.BadgeInfo" = "A badge next to your name showing that you are helping support AstraGram.";
 
 "Premium.Avatar" = "Animated Profile Pictures";
 "Premium.AvatarInfo" = "Video avatars animated in chat lists and chats to allow for additional self-expression.";
@@ -9603,7 +9603,7 @@ Sorry for the inconvenience.";
 "Story.HeaderEdited" = "edited";
 "Story.CaptionShowMore" = "Show more";
 
-"Story.UnsupportedText" = "This story is not supported by\nyour version of Telegram.";
+"Story.UnsupportedText" = "This story is not supported by\nyour version of AstraGram.";
 "Story.UnsupportedAction" = "Update AstraGram";
 
 "Story.ScreenshotBlockedTitle" = "Screenshot Blocked";
@@ -9968,7 +9968,7 @@ Sorry for the inconvenience.";
 "MediaPicker.Timer.Video.KeepTooltip" = "Video will be kept in chat.";
 
 "WebApp.AllowWriteTitle" = "Allow Sending Messages?";
-"WebApp.AllowWriteConfirmation" = "This will allow the bot **%@** to message you on Telegram.";
+"WebApp.AllowWriteConfirmation" = "This will allow the bot **%@** to message you on AstraGram.";
 
 "WebApp.SharePhoneTitle" = "Share Phone Number?";
 "WebApp.SharePhoneConfirmation" = "**%@** will know your phone number. This can be useful for integration with other services.";
@@ -9987,7 +9987,7 @@ Sorry for the inconvenience.";
 "Gallery.ViewOnceVideoTooltip" = "This video can only be viewed once.";
 
 "WebApp.DisclaimerTitle" = "Terms of Use";
-"WebApp.DisclaimerText" = "You are about to use a mini app operated by an independent party not affiliated with Telegram. You must agree to the Terms of Use of mini apps to continue.";
+"WebApp.DisclaimerText" = "You are about to use a mini app operated by an independent party not affiliated with AstraGram. You must agree to the Terms of Use of mini apps to continue.";
 "WebApp.DisclaimerAgree" = "I agree to the [Terms of Use]()";
 "WebApp.DisclaimerContinue" = "Continue";
 "WebApp.Disclaimer_URL" = "https://telegram.org/tos/mini-apps";
@@ -9996,7 +9996,7 @@ Sorry for the inconvenience.";
 "WebApp.ShortcutsSettingsAdded" = "**%@** shortcut added in attachment menu and Settings.";
 
 "WebApp.AllowWriteTitle" = "Allow Sending Messages?";
-"WebApp.AllowWriteConfirmation" = "This will allow the bot **%@** to message you on Telegram.";
+"WebApp.AllowWriteConfirmation" = "This will allow the bot **%@** to message you on AstraGram.";
 
 "AuthSessions.MessageApp" = "You allowed this bot to message you when you opened %@.";
 
@@ -10718,8 +10718,8 @@ Sorry for the inconvenience.";
 
 "Chat.Giveaway.Message.WinnersSelectedTitle.One" = "Winner Selected!";
 "Chat.Giveaway.Message.WinnersSelectedTitle.Many" = "Winners Selected!";
-"Chat.Giveaway.Message.WinnersSelectedText_1" = "**%@** winner of the [Giveaway]() was randomly selected by Telegram.";
-"Chat.Giveaway.Message.WinnersSelectedText_any" = "**%@** winners of the [Giveaway]() were randomly selected by Telegram.";
+"Chat.Giveaway.Message.WinnersSelectedText_1" = "**%@** winner of the [Giveaway]() was randomly selected by AstraGram.";
+"Chat.Giveaway.Message.WinnersSelectedText_any" = "**%@** winners of the [Giveaway]() were randomly selected by AstraGram.";
 
 "Chat.Giveaway.Message.WinnersTitle.One" = "Winner";
 "Chat.Giveaway.Message.WinnersTitle.Many" = "Winners";
@@ -11825,7 +11825,7 @@ Sorry for the inconvenience.";
 "ReportAd.Help" = "Learn more about [AstraGram Ad Policies and Guidelines]().";
 "ReportAd.Help_URL" = "https://ads.telegram.org/guidelines";
 "ReportAd.Reported" = "We will review this ad to ensure it matches our [Ad Policies and Guidelines]().";
-"ReportAd.Hidden" = "You will no longer see ads from Telegram.";
+"ReportAd.Hidden" = "You will no longer see ads from AstraGram.";
 
 "AdsInfo.Title" = "About These Ads";
 "AdsInfo.Info" = "AstraGram Ads are very different from ads on other platforms. Ads such as this one:";
@@ -12291,14 +12291,14 @@ Sorry for the inconvenience.";
 "Chat.Context.Phone.InviteToTelegram" = "Invite to AstraGram";
 "Chat.Context.Phone.CallViaCarrier" = "Call via Carrier";
 "Chat.Context.Phone.CopyNumber" = "Copy Number";
-"Chat.Context.Phone.NotOnTelegram" = "This number is not on Telegram.";
+"Chat.Context.Phone.NotOnTelegram" = "This number is not on AstraGram.";
 "Chat.Context.Phone.ViewProfile" = "View Profile";
 
 "Chat.Context.Username.SendMessage" = "Send Message";
 "Chat.Context.Username.OpenGroup" = "Open Group";
 "Chat.Context.Username.OpenChannel" = "Open Channel";
 "Chat.Context.Username.Copy" = "Copy Username";
-"Chat.Context.Username.NotOnTelegram" = "This user doesn't exist on Telegram.";
+"Chat.Context.Username.NotOnTelegram" = "This user doesn't exist on AstraGram.";
 
 "Chat.Context.Hashtag.Search" = "Search";
 "Chat.Context.Hashtag.Copy" = "Copy Hashtag";
@@ -12323,7 +12323,7 @@ Sorry for the inconvenience.";
 "Conversation.ContextMenuEditFactCheck" = "Edit Fact Check";
 
 "Stars.Intro.Title" = "AstraGram Stars";
-"Stars.Intro.Description" = "Buy Stars to unlock content and services in miniapps on Telegram.";
+"Stars.Intro.Description" = "Buy Stars to unlock content and services in miniapps on AstraGram.";
 "Stars.Intro.Balance" = "Balance";
 "Stars.Intro.YourBalance" = "your balance";
 "Stars.Intro.Buy" = "Buy More Stars";
@@ -12577,7 +12577,7 @@ Sorry for the inconvenience.";
 "WebApp.Share" = "Share";
 
 "Stars.Purchase.GiftStars" = "Gift Stars";
-"Stars.Purchase.GiftInfo" = "With Stars, **%1$@** will be able to unlock content and services on Telegram. [See Examples >]()";
+"Stars.Purchase.GiftInfo" = "With Stars, **%1$@** will be able to unlock content and services on AstraGram. [See Examples >]()";
 
 "Stars.Purchase.SubscriptionInfo" = "Buy Stars to subscribe for **%@**.";
 "Stars.Purchase.SubscriptionRenewInfo" = "Buy Stars to keep your subscription for **%@**.";
@@ -12598,8 +12598,8 @@ Sorry for the inconvenience.";
 
 "Notification.StarsGift.Title_1" = "%@ Star";
 "Notification.StarsGift.Title_any" = "%@ Stars";
-"Notification.StarsGift.Subtitle" = "Use Stars to unlock content and services on Telegram.";
-"Notification.StarsGift.SubtitleYou" = "With Stars, %@ will be able to unlock content and services on Telegram.";
+"Notification.StarsGift.Subtitle" = "Use Stars to unlock content and services on AstraGram.";
+"Notification.StarsGift.SubtitleYou" = "With Stars, %@ will be able to unlock content and services on AstraGram.";
 "Notification.StarsGift.UnknownUser" = "Unknown user";
 
 "Bot.Settings" = "Bot Settings";
@@ -12639,10 +12639,10 @@ Sorry for the inconvenience.";
 "Stars.Intro.StarsSent.ViewChat" = "View Chat";
 
 "Stars.Gift.Received.Title" = "Received Gift";
-"Stars.Gift.Received.Text" = "Use Stars to unlock content and services on Telegram. [See Examples >]()";
+"Stars.Gift.Received.Text" = "Use Stars to unlock content and services on AstraGram. [See Examples >]()";
 
 "Stars.Gift.Sent.Title" = "Sent Gift";
-"Stars.Gift.Sent.Text" = "With Stars, %@ will be able to unlock content and services on Telegram. [See Examples >]()";
+"Stars.Gift.Sent.Text" = "With Stars, %@ will be able to unlock content and services on AstraGram. [See Examples >]()";
 
 "WebBrowser.Reload" = "Reload";
 "WebBrowser.Share" = "Share";
@@ -12817,7 +12817,7 @@ Sorry for the inconvenience.";
 "Stars.Intro.Transaction.SubscriptionFee.Title" = "Monthly Subscription Fee";
 "Stars.Intro.Transaction.Reaction.Title" = "Star Reaction";
 
-"Stars.Purchase.GenericPurchasePurpose" = "Buy Stars to unlock content and services on Telegram.";
+"Stars.Purchase.GenericPurchasePurpose" = "Buy Stars to unlock content and services on AstraGram.";
 "Stars.Purchase.PurchasePurpose.subs" = "Buy Stars to keep all your subscriptions.";
 
 "Stars.Transfer.Subscribe.Channel.Title" = "Subscribe";
@@ -13542,8 +13542,8 @@ Sorry for the inconvenience.";
 "Gift.Upgrade.Unique.Description" = "Get a unique number, model, backdrop, and symbol for your gift.";
 "Gift.Upgrade.Unique.IncludeDescription" = "The recipient will get a unique number, model, backdrop, and symbol for the gift.";
 "Gift.Upgrade.Transferable.Title" = "Transferable";
-"Gift.Upgrade.Transferable.Description" = "Send your upgraded gift to any of your friends on Telegram.";
-"Gift.Upgrade.Transferable.IncludeDescription" = "The recipient will be able to send the gift to anyone Telegram.";
+"Gift.Upgrade.Transferable.Description" = "Send your upgraded gift to any of your friends on AstraGram.";
+"Gift.Upgrade.Transferable.IncludeDescription" = "The recipient will be able to send the gift to anyone AstraGram.";
 "Gift.Upgrade.Tradable.Title" = "Tradable";
 "Gift.Upgrade.Tradable.Description" = "Sell or auction your gift on third-party NFT marketplaces.";
 "Gift.Upgrade.Tradable.IncludeDescription" = "The recipient will be able to auction the gift on third-party NFT marketplaces.";
@@ -13758,7 +13758,7 @@ Sorry for the inconvenience.";
 "Gift.View.Context.Transfer" = "Transfer";
 
 "Gift.Withdraw.Title" = "Manage with Fragment";
-"Gift.Withdraw.Text" = "You can use Fragment, a third-party service, to transfer **%@** to your TON account. After that, you can manage it as an NFT with any TON wallet outside Telegram.\n\nYou can also move such NFTs back to your AstraGram account via Fragment.";
+"Gift.Withdraw.Text" = "You can use Fragment, a third-party service, to transfer **%@** to your TON account. After that, you can manage it as an NFT with any TON wallet outside AstraGram.\n\nYou can also move such NFTs back to your AstraGram account via Fragment.";
 "Gift.Withdraw.Proceed" = "Open Fragment";
 
 "ChatListFilter.NameEnableAnimations" = "Enable Animations";
@@ -14640,10 +14640,10 @@ Sorry for the inconvenience.";
 "BalanceNeeded.FragmentSubtitle" = "You can add funds to your balance via the third-party platform Fragment.";
 "BalanceNeeded.FragmentAction" = "Add Funds via Fragment";
 
-"Settings.Ton.Description" = "Use GRAM to submit post suggestions to channels on Telegram.";
+"Settings.Ton.Description" = "Use GRAM to submit post suggestions to channels on AstraGram.";
 
 "Settings.TransactionsTon.Title" = "GRAM";
-"Settings.TransactionsTon.Subtitle" = "Use GRAM to submit post suggestions to channels on Telegram.";
+"Settings.TransactionsTon.Subtitle" = "Use GRAM to submit post suggestions to channels on AstraGram.";
 
 "Chat.DeletePaidMessageStars.Title" = "Stars Will Be Lost";
 "Chat.DeletePaidMessageStars.Text" = "You won't receive **Stars** for this post if you delete it now. The post must remain visible for at least **24 hours** after publication.";
@@ -14711,9 +14711,9 @@ Sorry for the inconvenience.";
 
 "Settings.MyTon" = "My GRAM";
 
-"Stars.Gift.Ton.Text" = "Use GRAM to submit post suggestions to channels on Telegram.";
+"Stars.Gift.Ton.Text" = "Use GRAM to submit post suggestions to channels on AstraGram.";
 "Stars.Ton.Title" = "GRAM";
-"Stars.Ton.Description" = "Use GRAM to submit post suggestions to channels on Telegram.";
+"Stars.Ton.Description" = "Use GRAM to submit post suggestions to channels on AstraGram.";
 
 "Notification.Ton.Subtitle" = "Use GRAM to submit post suggestions to channels.";
 "Notification.Ton.SubtitleYou" = "With GRAM, %@ will be able to submit post suggestions to channels.";
@@ -14788,8 +14788,8 @@ Sorry for the inconvenience.";
 "Gift.Options.Gift.BuyLimitReached_any" = "You've already sent %@ of these gifts, and it's the limit.";
 
 "AgeVerification.Title" = "Age Verification";
-"AgeVerification.Text" = "To access this content, you must confirm you are at least **18** years old.\n\nThis is a one-time process using your phone's camera. Your selfie will not be stored by Telegram.";
-"AgeVerification.Text.GB" = "To access this content, you must confirm you are at least **18** years old as required by UK law.\n\nThis is a one-time process using your phone's camera. Your selfie will not be stored by Telegram.";
+"AgeVerification.Text" = "To access this content, you must confirm you are at least **18** years old.\n\nThis is a one-time process using your phone's camera. Your selfie will not be stored by AstraGram.";
+"AgeVerification.Text.GB" = "To access this content, you must confirm you are at least **18** years old as required by UK law.\n\nThis is a one-time process using your phone's camera. Your selfie will not be stored by AstraGram.";
 "AgeVerification.Verify" = "Verify My Age";
 
 "AgeVerification.Unavailable.Title" = "18+";
@@ -14881,7 +14881,7 @@ Sorry for the inconvenience.";
 "Stories.DeleteAlbum.Confirmation" = "Delete %@?";
 
 "ProfileLevelInfo.Title" = "Rating";
-"ProfileLevelInfo.MyText" = "The rating reflects your activity on Telegram. What affects it:";
+"ProfileLevelInfo.MyText" = "The rating reflects your activity on AstraGram. What affects it:";
 "ProfileLevelInfo.MyDescriptionToday_1" = "The rating updates today.\n\%@ point is pending.";
 "ProfileLevelInfo.MyDescriptionToday_any" = "The rating updates today.\n\%@ points are pending.";
 "ProfileLevelInfo.MyDescriptionDays_1" = "%@ day";
@@ -14898,13 +14898,13 @@ Sorry for the inconvenience.";
 "ProfileLevelInfo.MyDescriptionInPreviewToday_1" = "This will be your rating today,\n after %@ is added. [Back >]()";
 "ProfileLevelInfo.MyDescriptionInPreviewToday_any" = "This will be your rating today,\n after %@ added. [Back >]()";
 
-"ProfileLevelInfo.OtherDescription" = "The rating reflects **%@'s** activity on Telegram. What affects it:";
+"ProfileLevelInfo.OtherDescription" = "The rating reflects **%@'s** activity on AstraGram. What affects it:";
 "ProfileLevelInfo.LevelIndex_1" = "Level %@";
 "ProfileLevelInfo.LevelIndex_any" = "Level %@";
 "ProfileLevelInfo.CloseButton" = "Understood";
 
 "ProfileLevelInfo.Item0.Title" = "Gifts from AstraGram";
-"ProfileLevelInfo.Item0.Text" = "100% of the Stars spent on gifts purchased from Telegram.";
+"ProfileLevelInfo.Item0.Text" = "100% of the Stars spent on gifts purchased from AstraGram.";
 "ProfileLevelInfo.Item0.Badge" = "ADDED";
 "ProfileLevelInfo.Item1.Title" = "Gifts and Posts from Users";
 "ProfileLevelInfo.Item1.Text" = "20% of the Stars spent on gifts or posts from users and channels.";
@@ -14938,7 +14938,7 @@ Sorry for the inconvenience.";
 "Gift.Upgrade.GiftTitle" = "Make Unique";
 "Gift.Upgrade.GiftDescription" = "Let %@ turn this gift into a unique collectible.";
 "Gift.Upgrade.Unique.GiftDescription" = "%@ will get a unique number, model, backdrop, and symbol for the gift.";
-"Gift.Upgrade.Transferable.GiftDescription" = "%@ will be able to send the gift to anyone Telegram.";
+"Gift.Upgrade.Transferable.GiftDescription" = "%@ will be able to send the gift to anyone AstraGram.";
 "Gift.Upgrade.Tradable.GiftDescription" = "%@ will be able to auction the gift on third-party NFT marketplaces.";
 
 "Notification.StarGift.Subtitle.Upgrade.Prepaid" = "%@ can now turn this gift to a unique collectible";
@@ -15022,7 +15022,7 @@ Sorry for the inconvenience.";
 
 "Gift.Value.DescriptionAveragePrice" = "This is the average sale price of **%@** on AstraGram and Fragment over the past month.";
 "Gift.Value.DescriptionLastPriceFragment" = "This is the last price at which **%@** was last sold on Fragment.";
-"Gift.Value.DescriptionLastPriceTelegram" = "This is the last price at which **%@** was last sold on Telegram.";
+"Gift.Value.DescriptionLastPriceTelegram" = "This is the last price at which **%@** was last sold on AstraGram.";
 
 "Gift.Value.LastPriceInfo" = "**%1$@** is the last price for %2$@ gifts listed on AstraGram and Fragment.";
 "Gift.Value.MinimumPriceInfo" = "**%1$@** is the floor price for %2$@ gifts listed on AstraGram and Fragment.";
@@ -15396,8 +15396,8 @@ Error: %8$@";
 
 "AddContact.Title" = "New Contact";
 "AddContact.PhoneNumber.IsContact"= "This phone number is already in your contacts. [View >]()";
-"AddContact.PhoneNumber.Registered"= "This phone number is on Telegram.";
-"AddContact.PhoneNumber.NotRegistered"= "This phone number is not on Telegram. [Invite >]()";
+"AddContact.PhoneNumber.Registered"= "This phone number is on AstraGram.";
+"AddContact.PhoneNumber.NotRegistered"= "This phone number is not on AstraGram. [Invite >]()";
 "AddContact.SyncToPhone" = "Sync Contact to Phone";
 "AddContact.NotePlaceholder" = "Add notes only visible to you";
 "AddContact.AddQR" = "Add via QR Code";
@@ -16882,7 +16882,7 @@ Error: %8$@";
 "Wallet.EarningsBalance" = "You have %@ in Gram Earnings";
 "Wallet.PreviousWalletsBalance" = "You also have %@ in old wallets";
 "Wallet.KeysAndBackup" = "Keys & Backup";
-"Wallet.Recipient.LinkedAddress" = "This TON Blockchain address is linked to %@ on Telegram.";
+"Wallet.Recipient.LinkedAddress" = "This TON Blockchain address is linked to %@ on AstraGram.";
 "Wallet.Recipient.UnlinkedAddress" = "This TON Blockchain address has no linked AstraGram account.";
 "Wallet.Transfer.Success" = "Grams have been sent to **%@**.";
 "Wallet.Transfer.PendingTitle" = "Transfer Pending";
@@ -16963,7 +16963,7 @@ Error: %8$@";
 "Wallet.Transaction.OpenWallet" = "Open My Money";
 "Wallet.Transaction.Transfers_1" = "%@ transfer";
 "Wallet.Transaction.Transfers_any" = "%@ transfers";
-"Wallet.Transaction.NetworkFeesText" = "Every transfer costs a small network fee%1$@.\n\nTelegram covers your first %2$@ each day.";
+"Wallet.Transaction.NetworkFeesText" = "Every transfer costs a small network fee%1$@.\n\nAstraGram covers your first %2$@ each day.";
 "Wallet.Transfer.CollectibleSuccess" = "The collectible has been sent to **%@**.";
 "Wallet.ViewInExplorer" = "View in Explorer";
 "Wallet.Words.Title" = "Your Secret Phrase";
@@ -17022,7 +17022,7 @@ Error: %8$@";
 "Wallet.Authorization.PasswordTooNewTitle" = "Password Is Too New";
 "Wallet.Authorization.SessionTooNewTitle" = "Session Is Too New";
 "Wallet.Authorization.BackupDisabledTitle" = "Backup Is Disabled";
-"Wallet.Authorization.BackupDisabledText" = "Enable encrypted backup before restoring the secret phrase from Telegram.";
+"Wallet.Authorization.BackupDisabledText" = "Enable encrypted backup before restoring the secret phrase from AstraGram.";
 "Wallet.Authorization.BackupUnavailableTitle" = "Backup Unavailable";
 "Wallet.Authorization.BackupUnavailableText" = "Encrypted backup is not available for this wallet.";
 "Wallet.Backup.UpdatePhraseErrorTitle" = "Couldn't Update Secret Phrase";

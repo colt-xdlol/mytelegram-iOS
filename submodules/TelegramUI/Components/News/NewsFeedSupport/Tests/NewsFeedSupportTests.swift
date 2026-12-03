@@ -192,13 +192,13 @@ final class NewsFeedSupportTests: XCTestCase {
         return isNewsFeedEnabled(appConfiguration: configuration, apiIsAvailable: true)
     }
 
-    func testNewsIsForDevOnly() {
+    func testNewsRequiresDevOrExplicitServerEnablement() {
         XCTAssertFalse(self.isEnabled(AppConfiguration.defaultValue))
         XCTAssertFalse(self.isEnabled(self.configuration(nil, dev: nil)))
         XCTAssertFalse(self.isEnabled(self.configuration(nil, dev: 0.0)))
         XCTAssertTrue(self.isEnabled(self.configuration(nil, dev: 1.0)))
-        // The kill switch alone does not enable it.
-        XCTAssertFalse(self.isEnabled(self.configuration(.bool(true), dev: nil)))
+        // AstraGram advertises the restored API to ordinary accounts explicitly.
+        XCTAssertTrue(self.isEnabled(self.configuration(.bool(true), dev: nil)))
     }
 
     func testKillSwitchFollowsABool() {

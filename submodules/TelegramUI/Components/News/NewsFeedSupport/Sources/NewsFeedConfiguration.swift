@@ -11,6 +11,10 @@ public func isNewsFeedEnabled(appConfiguration: AppConfiguration, apiIsAvailable
     guard apiIsAvailable else {
         return false
     }
+    // A private server explicitly advertises its working News API to ordinary accounts.
+    if let enabled = appConfiguration.data?[newsFeedEnabledAppConfigurationKey] as? Bool, enabled {
+        return true
+    }
     guard let data = appConfiguration.data, let isDev = data["dev"] as? Double, isDev == 1.0 else {
         return false
     }
