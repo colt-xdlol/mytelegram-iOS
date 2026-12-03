@@ -4,8 +4,8 @@ import Foundation
 /// The backend validates the six supported request IDs and preserves the authenticated caller.
 public func wrapAstraGramNewsRequest<T>(_ request: (FunctionDescription, Buffer, DeserializeFunctionResponse<T>)) -> (FunctionDescription, Buffer, DeserializeFunctionResponse<T>) {
     let buffer = Buffer()
-    buffer.appendInt32(Int32(bitPattern: 0xdd289f8e))
+    buffer.appendInt32(Int32(bitPattern: 0x735787a8))
     serializeString("astragram-news-v1:" + request.1.makeData().base64EncodedString(), buffer: buffer, boxed: false)
-    buffer.appendInt32(Int32(bitPattern: 0xc4f9186b))
+    buffer.appendInt32(Int32(bitPattern: 0x4e455753))
     return (request.0, buffer, request.2)
 }
