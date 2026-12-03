@@ -1390,8 +1390,36 @@ func _internal_keepCachedStarGiftsUpdated(postbox: Postbox, network: Network, ac
     return updateSignal
 }
 
+private func prefetchCachedStarGiftMedia(postbox: Postbox) -> Signal<Never, NoError> {
+    return _internal_cachedStarGifts(postbox: postbox)
+    |> take(1)
+    |> mapToSignal { list -> Signal<Never, NoError> in
+        var signals: [Signal<FetchResourceSourceType?, NoError>] = []
+        var ids = Set<Int64>()
+        for gift in list?.items ?? [] {
+            guard case let .generic(gift) = gift,
+                  let size = gift.file.size, size > 0, size <= 1024 * 1024,
+                  ids.insert(gift.file.fileId.id).inserted else {
+                continue
+            }
+            let reference = FileMediaReference.standalone(media: gift.file)
+            signals.append(fetchedMediaResource(mediaBox: postbox.mediaBox, userLocation: .other,
+                userContentType: MediaResourceUserContentType(file: gift.file),
+                reference: reference.resourceReference(gift.file.resource))
+                |> map(Optional.init)
+                |> `catch` { _ -> Signal<FetchResourceSourceType?, NoError> in .single(nil) })
+            if signals.count == 8 { break }
+        }
+        if signals.isEmpty { return .complete() }
+        return combineLatest(signals)
+        |> ignoreValues
+        |> timeout(15.0, queue: Queue.concurrentDefaultQueue(), alternate: .complete())
+    }
+}
+
 func managedStarGiftsUpdates(postbox: Postbox, network: Network, accountPeerId: EnginePeer.Id) -> Signal<Never, NoError> {
     let poll = _internal_keepCachedStarGiftsUpdated(postbox: postbox, network: network, accountPeerId: accountPeerId)
+    |> then(prefetchCachedStarGiftMedia(postbox: postbox))
     return (poll |> then(.complete() |> suspendAwareDelay(1.0 * 60.0 * 60.0, queue: Queue.concurrentDefaultQueue()))) |> restart
 }
 

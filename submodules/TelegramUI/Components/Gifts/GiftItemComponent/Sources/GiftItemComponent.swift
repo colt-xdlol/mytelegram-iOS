@@ -841,7 +841,7 @@ public final class GiftItemComponent: Component {
                 let animationLayer = InlineStickerItemLayer(
                     context: .account(component.context),
                     userLocation: .other,
-                    attemptSynchronousLoad: false,
+                    attemptSynchronousLoad: true,
                     emoji: emoji,
                     file: animationFile,
                     cache: component.context.animationCache,

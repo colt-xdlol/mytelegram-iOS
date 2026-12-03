@@ -64,6 +64,13 @@ public final class GiftAnimationComponent: Component {
         }
         
         func update(component: GiftAnimationComponent, availableSize: CGSize, state: EmptyComponentState, environment: Environment<Empty>, transition: ComponentTransition) -> CGSize {
+            let fileChanged = self.component?.file?.fileId != component.file?.fileId
+                || self.component?.file?.resource.id != component.file?.resource.id
+                || self.component?.still != component.still
+            if fileChanged {
+                self.animationLayer?.removeFromSuperlayer()
+                self.animationLayer = nil
+            }
             self.component = component
             self.componentState = state
                         
@@ -78,7 +85,7 @@ public final class GiftAnimationComponent: Component {
                 let animationLayer = InlineStickerItemLayer(
                     context: .account(component.context),
                     userLocation: .other,
-                    attemptSynchronousLoad: false,
+                    attemptSynchronousLoad: true,
                     emoji: emoji,
                     file: component.file,
                     cache: component.context.animationCache,
