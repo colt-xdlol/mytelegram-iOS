@@ -35,4 +35,17 @@ final class CustomServerCompatibilityTests: XCTestCase {
         let bytes = Data([0x66, 0xdd, 0x97, 0x1b, 0x10, 0, 0, 0, 42, 0, 0, 0])
         XCTAssertNotNil(Api.parse(Buffer(data: bytes)) as? Api.MessageReplyHeader)
     }
+    func testNewsEnvelopePreservesProtocolBody() throws {
+        let request = Api.functions.feed.getForYou(flags: 1, query: "Новости", limit: 30)
+        let wrapped = wrapAstraGramNewsRequest(request)
+        let reader = BufferReader(wrapped.1)
+        XCTAssertEqual(reader.readInt32(), Int32(bitPattern: 0xdd289f8e))
+        let connectionId = try XCTUnwrap(parseString(reader))
+        XCTAssertTrue(connectionId.hasPrefix("astragram-news-v1:"))
+        let payload = try XCTUnwrap(Data(base64Encoded: String(connectionId.dropFirst("astragram-news-v1:".count))))
+        XCTAssertEqual(payload, request.1.makeData())
+        XCTAssertEqual(reader.readInt32(), Int32(bitPattern: 0xc4f9186b))
+        XCTAssertNil(reader.readInt32())
+        XCTAssertEqual(word(payload, 0), 0x33b8e5eb)
+    }
 }

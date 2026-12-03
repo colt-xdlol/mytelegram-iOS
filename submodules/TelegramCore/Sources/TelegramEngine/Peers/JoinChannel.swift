@@ -28,7 +28,7 @@ func _internal_joinChannel(account: Account, peerId: PeerId, hash: String?, forN
         } else if let inputChannel = apiInputChannel(peer) {
 #if TELEGRAM_NEWS_FEED_API
             if forNews {
-                request = account.network.request(Api.functions.channels.editChannelNews(channel: inputChannel, news: .boolTrue))
+                request = account.network.request(wrapAstraGramNewsRequest(Api.functions.channels.editChannelNews(channel: inputChannel, news: .boolTrue)))
                 |> map { updates in .chatInviteJoinResultOk(.init(updates: updates)) }
             } else {
                 request = account.network.request(Api.functions.channels.joinChannel(channel: inputChannel))

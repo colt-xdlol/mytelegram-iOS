@@ -6,7 +6,7 @@ internal import TelegramApi
 
 func _internal_refreshFeedInterestCategories(account: Account) -> Signal<Never, NoError> {
 #if TELEGRAM_NEWS_FEED_API
-    return account.network.request(Api.functions.feed.getInterestCategories(hash: 0))
+    return account.network.request(wrapAstraGramNewsRequest(Api.functions.feed.getInterestCategories(hash: 0)))
     |> map(Optional.init)
     |> `catch` { _ -> Signal<Api.feed.InterestCategories?, NoError> in
         return .single(nil)
@@ -67,7 +67,7 @@ func _internal_setFeedInterestCategories(account: Account, ids: [Int32]) -> Sign
         return previous
     }
     |> mapToSignal { previous -> Signal<Never, NoError> in
-        return account.network.request(Api.functions.feed.setInterestCategories(categoryIds: ids))
+        return account.network.request(wrapAstraGramNewsRequest(Api.functions.feed.setInterestCategories(categoryIds: ids)))
         |> ignoreValues
         |> `catch` { error -> Signal<Never, NoError> in
             if error.errorDescription == "CATEGORY_ID_INVALID" {

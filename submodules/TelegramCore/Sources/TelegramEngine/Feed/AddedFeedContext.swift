@@ -24,7 +24,7 @@ private func fetchAddedFeedPage(account: Account, filterId: Int32, offsetToMaxRe
     if offsetToMaxRead {
         flags |= 1 << 3
     }
-    return account.network.request(Api.functions.feed.getFeed(flags: flags, filterId: filterId, offsetPosition: offsetPosition?.apiPosition, addOffset: addOffset, limit: limit, maxPosition: nil, minPosition: nil, hash: 0))
+    return account.network.request(wrapAstraGramNewsRequest(Api.functions.feed.getFeed(flags: flags, filterId: filterId, offsetPosition: offsetPosition?.apiPosition, addOffset: addOffset, limit: limit, maxPosition: nil, minPosition: nil, hash: 0)))
     |> map(Optional.init)
     |> `catch` { _ -> Signal<Api.feed.FeedMessages?, NoError> in
         return .single(nil)
@@ -331,7 +331,7 @@ private final class AddedFeedContextImpl {
 #if TELEGRAM_NEWS_FEED_API
         self.readRequestDisposables.add((applyLocally
         |> mapToSignal { _ -> Signal<Api.Updates?, NoError> in
-            return account.network.request(Api.functions.feed.readFeed(filterId: filterId, maxPosition: position.apiPosition))
+            return account.network.request(wrapAstraGramNewsRequest(Api.functions.feed.readFeed(filterId: filterId, maxPosition: position.apiPosition)))
             |> map(Optional.init)
             |> `catch` { _ -> Signal<Api.Updates?, NoError> in
                 return .single(nil)
