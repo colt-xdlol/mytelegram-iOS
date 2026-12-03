@@ -2377,7 +2377,6 @@ wallet.card#8ed043b1 flags:# stickers:flags.0?Vector<wallet.CardSticker> bg_nft_
 
 payments.starGiftDepositPayload#725bb4eb nft_address:string payload:bytes amount:long = payments.StarGiftDepositPayload;
 
-// AstraGram News feed extension (upstream pre-parking API).
 updateReadFeed#74585fb1 flags:# filter_id:int max_position:FeedPosition unread_count:flags.0?int unread_muted_count:flags.0?int = Update;
 feedPosition#5059dc73 date:int peer:Peer id:int = FeedPosition;
 feed.feedMessagesNotModified#db1a3503 = feed.FeedMessages;
@@ -3279,7 +3278,6 @@ wallet.tonConnectCloseSession#d63f61ce flags:# session_id:long body:flags.0?byte
 wallet.tonConnectGetSessions#a7ffb56e = wallet.TonConnectSessions;
 wallet.setCardStickers#68509ac flags:# stickers:Vector<InputWalletCardSticker> bg_nft_address:flags.0?string = wallet.Card;
 
-// AstraGram News feed methods.
 channels.editChannelNews#d704f985 channel:InputChannel news:Bool = Updates;
 feed.getFeed#7e76d7d3 flags:# offset_to_max_read:flags.3?true filter_id:int offset_position:flags.0?FeedPosition add_offset:int limit:int max_position:flags.1?FeedPosition min_position:flags.2?FeedPosition hash:long = feed.FeedMessages;
 feed.readFeed#b436c1ff filter_id:int max_position:FeedPosition = Updates;

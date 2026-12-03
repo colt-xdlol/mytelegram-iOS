@@ -33,8 +33,9 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: ~/Library/Caches/AstraGram/bazel
-          key: ios-bazel-v2-${{ runner.arch }}-${{ hashFiles('versions.json', 'MODULE.bazel.lock') }}-${{ github.sha }}
+          key: ios-bazel-v2-${{ runner.arch }}-${{ hashFiles('versions.json', 'MODULE.bazel.lock') }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
+            ios-bazel-v2-${{ runner.arch }}-${{ hashFiles('versions.json', 'MODULE.bazel.lock') }}-${{ github.sha }}
             ios-bazel-v2-${{ runner.arch }}-${{ hashFiles('versions.json', 'MODULE.bazel.lock') }}-
 
       - name: Verify News source contract and Swift generator
@@ -43,6 +44,7 @@ jobs:
           mkdir -p build/artifacts
           python3 ci/check_news_source.py
           swift test -c release --package-path build-system/SwiftTL 2>&1 | tee build/artifacts/swift-generator-tests.log
+          swift run -c release --package-path build-system/SwiftTL SwiftTL submodules/TelegramApi/swift_scheme.tl build/artifacts/schema-preflight --swift-file-count=44 2>&1 | tee build/artifacts/schema-preflight.log
 
       - name: Select required Xcode
         run: |
