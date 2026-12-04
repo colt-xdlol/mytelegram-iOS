@@ -10,6 +10,10 @@ on:
         options:
           - xcode-27
           - macos-latest
+      tests_only:
+        description: Run simulator checks using the build cache without rebuilding the published IPA
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -97,6 +101,7 @@ jobs:
           PY
 
       - name: Build device IPA with Bazel
+        if: ${{ !inputs.tests_only }}
         id: build_ipa
         working-directory: /Users/Shared/telegram-ios
         run: |

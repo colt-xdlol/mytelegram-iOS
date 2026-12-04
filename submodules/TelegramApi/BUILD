@@ -1,7 +1,7 @@
 load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
 load("@rules_cc//cc:objc_library.bzl", "objc_library")
 load("@build_bazel_rules_apple//apple:ios.bzl", "ios_unit_test")
-load("@build_bazel_rules_apple//apple/testing/default_runner:ios_test_runner.bzl", "ios_test_runner")
+load("@build_bazel_rules_apple//apple/testing/default_runner:ios_xctestrun_runner.bzl", "ios_xctestrun_runner")
 
 # The generated sources are build outputs, made from swift_scheme.tl on every build. The file list
 # is fixed (SwiftTL --swift-file-count), so it can be declared here. Changing the count only
@@ -94,7 +94,7 @@ swift_library(
     ],
 )
 
-ios_test_runner(
+ios_xctestrun_runner(
     name = "TelegramApiTestRunner",
     device_type = "iPhone 17",
     os_version = "27.1",
