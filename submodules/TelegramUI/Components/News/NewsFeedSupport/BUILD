@@ -33,7 +33,6 @@ swift_library(
 
 ios_xctestrun_runner(
     name = "NewsFeedSupportTestRunner",
-    device_type = "iPhone Duo",
     os_version = "27.1",
 )
 
