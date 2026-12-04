@@ -44,7 +44,7 @@ jobs:
           mkdir -p build/artifacts
           python3 ci/check_news_source.py
           swift test -c release --package-path build-system/SwiftTL 2>&1 | tee build/artifacts/swift-generator-tests.log
-          swift run -c release --package-path build-system/SwiftTL SwiftTL submodules/TelegramApi/swift_scheme.tl build/artifacts/schema-preflight --swift-file-count=44 2>&1 | tee build/artifacts/schema-preflight.log
+          swift run -c release --package-path build-system/SwiftTL SwiftTL submodules/TelegramApi/swift_scheme.tl build/artifacts/schema-preflight --swift-file-count=44 --objc-output=build/artifacts/schema-preflight 2>&1 | tee build/artifacts/schema-preflight.log
 
       - name: Select required Xcode
         run: |
