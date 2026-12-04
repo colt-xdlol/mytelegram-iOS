@@ -48,4 +48,13 @@ final class CustomServerCompatibilityTests: XCTestCase {
         XCTAssertNil(reader.readInt32())
         XCTAssertEqual(word(payload, 0), 0x33b8e5eb)
     }
+    func testPrivateMediaUsesAccountDatacenterAndPreservesCdnRouting() {
+        for account in [1, 2] {
+            for advertised in 1 ... 5 {
+                XCTAssertEqual(astraGramMediaDatacenterId(advertised: advertised, account: account, isCdn: false), account)
+                XCTAssertEqual(astraGramMediaDatacenterId(advertised: advertised, account: account, isCdn: true), advertised)
+            }
+        }
+    }
+
 }

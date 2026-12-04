@@ -682,8 +682,12 @@ public final class GiftItemComponent: Component {
                     case let .model(_, file, _, _):
                         animationFile = file
                         if !self.fetchedFiles.contains(file.fileId.id) {
-                            self.disposables.add(freeMediaFileResourceInteractiveFetched(account: component.context.account, userLocation: .other, fileReference: .standalone(media: file), resource: file.resource).start())
                             self.fetchedFiles.insert(file.fileId.id)
+                            self.disposables.add((freeMediaFileResourceInteractiveFetched(account: component.context.account, userLocation: .other, fileReference: .standalone(media: file), resource: file.resource)
+                            |> retry(retryOnError: { _ in true }, delayIncrement: 0.5, maxDelay: 2.0, maxRetries: 2, onQueue: Queue.mainQueue())
+                            |> deliverOnMainQueue).start(error: { [weak self] _ in
+                                self?.fetchedFiles.remove(file.fileId.id)
+                            }))
                         }
                     case let .pattern(_, file, _):
                         patternFile = file
@@ -773,8 +777,12 @@ public final class GiftItemComponent: Component {
                     case let .model(_, file, _, _):
                         animationFile = file
                         if !self.fetchedFiles.contains(file.fileId.id) {
-                            self.disposables.add(freeMediaFileResourceInteractiveFetched(account: component.context.account, userLocation: .other, fileReference: .standalone(media: file), resource: file.resource).start())
                             self.fetchedFiles.insert(file.fileId.id)
+                            self.disposables.add((freeMediaFileResourceInteractiveFetched(account: component.context.account, userLocation: .other, fileReference: .standalone(media: file), resource: file.resource)
+                            |> retry(retryOnError: { _ in true }, delayIncrement: 0.5, maxDelay: 2.0, maxRetries: 2, onQueue: Queue.mainQueue())
+                            |> deliverOnMainQueue).start(error: { [weak self] _ in
+                                self?.fetchedFiles.remove(file.fileId.id)
+                            }))
                         }
                     case let .pattern(_, file, _):
                         patternFile = file
