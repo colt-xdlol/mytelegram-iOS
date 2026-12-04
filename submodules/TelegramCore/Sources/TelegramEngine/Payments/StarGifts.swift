@@ -1711,6 +1711,50 @@ func _internal_transferStarGift(account: Account, prepaid: Bool, reference: Star
     }
 }
 
+private func _internal_loadUpgradedStarGiftFromProfile(account: Account, reference: StarGiftReference, error: UpgradeStarGiftError) -> Signal<ProfileGiftsContext.State.StarGift, UpgradeStarGiftError> {
+    return account.postbox.transaction { transaction -> (PeerId, Api.InputPeer)? in
+        if case let .peer(peerId, _) = reference {
+            guard let inputPeer = transaction.getPeer(peerId).flatMap({ apiInputPeer($0) }) else {
+                return nil
+            }
+            return (peerId, inputPeer)
+        }
+        return (account.peerId, .inputPeerSelf)
+    }
+    |> castError(UpgradeStarGiftError.self)
+    |> mapToSignal { peer -> Signal<ProfileGiftsContext.State.StarGift, UpgradeStarGiftError> in
+        guard let (peerId, inputPeer) = peer else {
+            return .fail(error)
+        }
+        return account.network.request(Api.functions.payments.getSavedStarGifts(flags: 0, peer: inputPeer, collectionId: nil, offset: "", limit: 100))
+        |> mapError { _ in error }
+        |> mapToSignal { result -> Signal<ProfileGiftsContext.State.StarGift, UpgradeStarGiftError> in
+            return account.postbox.transaction { transaction -> Signal<ProfileGiftsContext.State.StarGift, UpgradeStarGiftError> in
+                switch result {
+                case let .savedStarGifts(data):
+                    let parsedPeers = AccumulatedPeers(transaction: transaction, chats: data.chats, users: data.users)
+                    updatePeers(transaction: transaction, accountPeerId: account.peerId, peers: parsedPeers)
+                    for apiGift in data.gifts {
+                        guard let gift = ProfileGiftsContext.State.StarGift(apiSavedStarGift: apiGift, peerId: peerId, transaction: transaction), case let .unique(uniqueGift) = gift.gift else {
+                            continue
+                        }
+                        if gift.reference == reference {
+                            return .single(gift)
+                        }
+                        if case let .slug(slug) = reference, uniqueGift.slug == slug {
+                            return .single(gift)
+                        }
+                    }
+                    return .fail(error)
+                }
+            }
+            |> castError(UpgradeStarGiftError.self)
+            |> switchToLatest
+        }
+    }
+    |> retry(retryOnError: { _ in true }, delayIncrement: 0.3, maxDelay: 1.0, maxRetries: 2, onQueue: Queue.concurrentDefaultQueue())
+}
+
 private func _internal_loadUpgradedStarGift(account: Account, reference: StarGiftReference, error: UpgradeStarGiftError = .generic) -> Signal<ProfileGiftsContext.State.StarGift, UpgradeStarGiftError> {
     return account.postbox.transaction { transaction in
         return reference.apiStarGiftReference(transaction: transaction)
@@ -1747,6 +1791,9 @@ private func _internal_loadUpgradedStarGift(account: Account, reference: StarGif
             |> switchToLatest
         }
     }
+    |> `catch` { _ in
+        return _internal_loadUpgradedStarGiftFromProfile(account: account, reference: reference, error: error)
+    }
 }
 
 func _internal_upgradeStarGift(account: Account, formId: Int64?, reference: StarGiftReference, keepOriginalInfo: Bool) -> Signal<ProfileGiftsContext.State.StarGift, UpgradeStarGiftError> {
@@ -1765,7 +1812,7 @@ func _internal_upgradeStarGift(account: Account, formId: Int64?, reference: Star
                 if let gift {
                     return .single(gift)
                 }
-                return _internal_loadUpgradedStarGift(account: account, reference: reference)
+                return .fail(.generic)
             }
             return .fail(.generic)
         }
@@ -1836,17 +1883,13 @@ func _internal_upgradeStarGift(account: Account, formId: Int64?, reference: Star
                         break
                     }
                 }
-                return _internal_loadUpgradedStarGift(account: account, reference: reference)
+                return .fail(.generic)
             }
         }
     }
 
     return signal
     |> `catch` { error -> Signal<ProfileGiftsContext.State.StarGift, UpgradeStarGiftError> in
-        guard case .alreadyUpgraded = error else {
-            return .fail(error)
-        }
-
         return _internal_loadUpgradedStarGift(account: account, reference: reference, error: error)
     }
 }
