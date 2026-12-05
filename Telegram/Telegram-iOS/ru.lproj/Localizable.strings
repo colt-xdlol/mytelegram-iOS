@@ -8,6 +8,7 @@
 "Agent.ChatsDetail" = "Папки, архив, отключение звука";
 "Agent.Broadcast" = "Рассылка";
 "Agent.BroadcastDetail" = "С подтверждением";
+"Agent.BroadcastReview" = "Рассылка ждёт проверки";
 "Agent.Channel" = "Контент для канала";
 "Agent.ChannelDetail" = "Посты и отложенная публикация";
 "Agent.LocalMode" = "Доступен локальный просмотр.";

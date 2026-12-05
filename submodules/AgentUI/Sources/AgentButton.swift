@@ -78,6 +78,7 @@ public final class AgentButton: Component {
             self.addTarget(self, action: #selector(self.tapped), for: .touchUpInside)
             self.addInteraction(UIContextMenuInteraction(delegate: self))
             NotificationCenter.default.addObserver(self, selector: #selector(self.updateTransparency), name: UIAccessibility.reduceTransparencyStatusDidChangeNotification, object: nil)
+            NotificationCenter.default.addObserver(self, selector: #selector(self.updateTransparency), name: UIAccessibility.darkerSystemColorsStatusDidChangeNotification, object: nil)
         }
 
         required public init?(coder: NSCoder) {
@@ -89,7 +90,7 @@ public final class AgentButton: Component {
         }
 
         @objc private func updateTransparency() {
-            let opaque = UIAccessibility.isReduceTransparencyEnabled
+            let opaque = UIAccessibility.isReduceTransparencyEnabled || UIAccessibility.isDarkerSystemColorsEnabled
             self.glass.isHidden = opaque
             self.artwork.backgroundColor = opaque ? self.component?.opaqueBackground : .clear
         }

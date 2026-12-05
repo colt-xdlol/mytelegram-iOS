@@ -312,7 +312,11 @@ private final class AgentSheet: UIViewController, UITextFieldDelegate {
                 self?.renderChatPreview(preview)
             }))
         case .broadcast:
-            self.showBroadcastConfirmation()
+            let review = self.button("BroadcastReview") { [weak self] in self?.showBroadcastConfirmation() }
+            review.setImage(UIImage(systemName: "clock"), for: .normal)
+            self.result.addArrangedSubview(review)
+            self.revealResult()
+            UIAccessibility.post(notification: .layoutChanged, argument: review)
         case .channel:
             let text = self.input.text?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
             let message = text.isEmpty ? self.strings.text("ChannelEmpty") : text

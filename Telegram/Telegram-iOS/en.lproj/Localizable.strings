@@ -17254,6 +17254,7 @@ Error: %8$@";
 "Agent.ChatsDetail" = "Folders, archive and mute";
 "Agent.Broadcast" = "Broadcast";
 "Agent.BroadcastDetail" = "Requires confirmation";
+"Agent.BroadcastReview" = "Review the broadcast draft";
 "Agent.Channel" = "Channel content";
 "Agent.ChannelDetail" = "Posts and scheduled publishing";
 "Agent.LocalMode" = "Local preview is available.";
