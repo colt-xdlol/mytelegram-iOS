@@ -3,10 +3,15 @@ import UIKit
 import AsyncDisplayKit
 import Display
 import ComponentFlow
+import GlassBackgroundComponent
 
 /// What a bar button's renderer reads from the bar: its theme.
 public final class NavigationButtonEnvironment: Equatable {
     public let theme: NavigationBarTheme
+
+    public var glassTint: GlassBackgroundView.TintColor {
+        return navigationBarGlassTintColor(.generic, theme: self.theme)
+    }
 
     public init(theme: NavigationBarTheme) {
         self.theme = theme
@@ -204,6 +209,7 @@ extension NavigationBarComponent {
         public let back: Back?
         /// Shown after the back button when both exist.
         public let leftButton: Button?
+        public let leadingAccessory: AnyComponent<NavigationButtonEnvironment>?
         /// `rightButtons[0]` is the rightmost.
         public let rightButtons: [Button]
         public let backPressed: () -> Void
@@ -212,10 +218,11 @@ extension NavigationBarComponent {
         /// A long press on the back button (the chat's navigation stack); nil leaves it a plain button.
         public let backContextAction: ((UIView, ContextGesture) -> Void)?
 
-        public init(title: Title, back: Back?, leftButton: Button?, rightButtons: [Button], backPressed: @escaping () -> Void, badge: String? = nil, backContextAction: ((UIView, ContextGesture) -> Void)? = nil) {
+        public init(title: Title, back: Back?, leftButton: Button?, rightButtons: [Button], backPressed: @escaping () -> Void, badge: String? = nil, backContextAction: ((UIView, ContextGesture) -> Void)? = nil, leadingAccessory: AnyComponent<NavigationButtonEnvironment>? = nil) {
             self.title = title
             self.back = back
             self.leftButton = leftButton
+            self.leadingAccessory = leadingAccessory
             self.rightButtons = rightButtons
             self.backPressed = backPressed
             self.badge = badge
@@ -232,7 +239,7 @@ extension NavigationBarComponent {
             if lhs.back != rhs.back {
                 return false
             }
-            if lhs.leftButton != rhs.leftButton {
+            if lhs.leftButton != rhs.leftButton || lhs.leadingAccessory != rhs.leadingAccessory {
                 return false
             }
             if lhs.rightButtons != rhs.rightButtons {

@@ -12,6 +12,7 @@ final class NavigationBarContentView: UIView {
     var borrowsNodes = false
 
     let leftButtonsContainer: UIView
+    private var leadingAccessoryView: ComponentView<NavigationButtonEnvironment>?
     private(set) var leftButtonViews: [AnyHashable: ComponentView<NavigationButtonEnvironment>] = [:]
     private(set) var rightButtonViews: [AnyHashable: ComponentView<NavigationButtonEnvironment>] = [:]
     /// The row's right pills (`NavigationBarButtonPlacement.rowRightSections`), outermost first: each one's items, in a
@@ -46,6 +47,7 @@ final class NavigationBarContentView: UIView {
     private(set) var centerContentRightInset: CGFloat = 0.0
 
     private(set) var leftButtonsWidth: CGFloat = 0.0
+    private(set) var leadingAccessoryWidth: CGFloat = 0.0
 
     var leftButtonCount: Int {
         var count = self.leftButtonViews.values.filter { $0.view?.superview === self.leftButtonsContainer }.count
@@ -106,6 +108,9 @@ final class NavigationBarContentView: UIView {
                 return result
             }
         }
+        if let view = self.leadingAccessoryView?.view, let result = view.hitTest(self.convert(point, to: view), with: event) {
+            return result
+        }
         for (_, buttonView) in self.rightButtonViews {
             if let view = buttonView.view, self.isInRow(view), let result = view.hitTest(self.convert(point, to: view), with: event) {
                 return result
@@ -146,6 +151,9 @@ final class NavigationBarContentView: UIView {
         let alphaTransition: ComponentTransition = transition.animation.isImmediate ? .immediate : .easeInOut(duration: 0.3)
         alphaTransition.setAlpha(view: self.leftButtonsContainer, alpha: pow(1.0 - fraction, 2.0))
         alphaTransition.setBlur(layer: self.leftButtonsContainer.layer, radius: fraction * 10.0)
+        if let view = self.leadingAccessoryView?.view {
+            alphaTransition.setAlpha(view: view, alpha: pow(1.0 - fraction, 2.0))
+        }
         for container in self.rightPillContainers {
             alphaTransition.setAlpha(view: container, alpha: pow(1.0 - fraction, 2.0))
             alphaTransition.setBlur(layer: container.layer, radius: fraction * 10.0)
@@ -181,6 +189,9 @@ final class NavigationBarContentView: UIView {
         }
 
         alphaTransition.setBlur(layer: self.leftButtonsContainer.layer, radius: (1.0 - fraction) * 10.0)
+        if let view = self.leadingAccessoryView?.view {
+            alphaTransition.setAlpha(view: view, alpha: pow(fraction, 2.0))
+        }
         alphaTransition.setAlpha(view: self.columnBackContainer, alpha: pow(fraction, 2.0))
         alphaTransition.setAlpha(view: self.columnButtonsContainer, alpha: pow(fraction, 2.0))
         alphaTransition.setAlpha(view: self.columnTrailingContainer, alpha: pow(fraction, 2.0))
@@ -447,7 +458,34 @@ final class NavigationBarContentView: UIView {
         let backInRow = displayBackButton && columnLayout?.backFrame == nil
         self.leftCapsuleTint = backInRow ? .generic : navigationBarCapsuleTint(placement.rowLeftButton.map { [$0] } ?? [])
 
-        let leftExtent = leftInset + nextLeftButtonX
+        var leftExtent = leftInset + nextLeftButtonX
+        if let accessory = content.leadingAccessory {
+            let accessoryView = self.leadingAccessoryView ?? ComponentView<NavigationButtonEnvironment>()
+            self.leadingAccessoryView = accessoryView
+            let accessorySize = accessoryView.update(
+                transition: itemsTransition,
+                component: accessory,
+                environment: { NavigationButtonEnvironment(theme: theme) },
+                containerSize: CGSize(width: 44.0, height: 44.0)
+            )
+            if let view = accessoryView.view {
+                if view.superview == nil {
+                    self.addSubview(view)
+                }
+                if nextLeftButtonX > 0.0 {
+                    leftExtent = leftInset + max(44.0, nextLeftButtonX) + navigationBarInterSectionSpacing
+                }
+                itemsTransition.setFrame(view: view, frame: CGRect(
+                    origin: CGPoint(x: leftExtent, y: floor((size.height - accessorySize.height) / 2.0)),
+                    size: accessorySize
+                ))
+                leftExtent += accessorySize.width
+            }
+        } else {
+            self.leadingAccessoryView?.view?.removeFromSuperview()
+            self.leadingAccessoryView = nil
+        }
+        self.leadingAccessoryWidth = leftExtent - leftInset - nextLeftButtonX
         let rightExtent = rightInset + navigationBarRightButtonsExtent(navigationBarRightPillMetrics(widths: rightPillWidths))
         let remainingWidth = navigationBarTitleAvailableWidth(rowWidth: size.width, leftExtent: leftExtent, rightExtent: rightExtent)
 

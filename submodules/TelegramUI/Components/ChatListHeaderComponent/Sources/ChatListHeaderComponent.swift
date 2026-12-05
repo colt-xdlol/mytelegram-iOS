@@ -17,6 +17,7 @@ public final class ChatListHeaderComponent: Component {
         public let titleComponent: AnyComponent<Empty>?
         public let chatListTitle: NetworkStatusTitle?
         public let leftButton: NavigationBarComponent.Button?
+        public let leadingAccessory: AnyComponent<NavigationButtonEnvironment>?
         public let rightButtons: [NavigationBarComponent.Button]
         public let backPressed: (() -> Void)?
         /// iPhone Duo: the buttons' column behavior and VoiceOver titles, by button id.
@@ -29,12 +30,14 @@ public final class ChatListHeaderComponent: Component {
             leftButton: NavigationBarComponent.Button?,
             rightButtons: [NavigationBarComponent.Button],
             backPressed: (() -> Void)?,
-            overflowInfo: [AnyHashable: NavigationBarComponent.OverflowInfo] = [:]
+            overflowInfo: [AnyHashable: NavigationBarComponent.OverflowInfo] = [:],
+            leadingAccessory: AnyComponent<NavigationButtonEnvironment>? = nil
         ) {
             self.title = title
             self.titleComponent = titleComponent
             self.chatListTitle = chatListTitle
             self.leftButton = leftButton
+            self.leadingAccessory = leadingAccessory
             self.rightButtons = rightButtons
             self.backPressed = backPressed
             self.overflowInfo = overflowInfo
@@ -50,7 +53,7 @@ public final class ChatListHeaderComponent: Component {
             if lhs.chatListTitle != rhs.chatListTitle {
                 return false
             }
-            if lhs.leftButton != rhs.leftButton {
+            if lhs.leftButton != rhs.leftButton || lhs.leadingAccessory != rhs.leadingAccessory {
                 return false
             }
             if lhs.rightButtons != rhs.rightButtons {
@@ -303,6 +306,7 @@ public final class ChatListHeaderComponent: Component {
                     strings: component.strings,
                     title: chatListTitle,
                     sideContentFraction: isSecondary ? 0.0 : (1.0 - component.storiesFraction),
+                    constrainsTitleToButtons: content.leadingAccessory != nil,
                     openStatusSetup: component.openStatusSetup,
                     toggleIsLocked: component.toggleIsLocked
                 )))
@@ -325,7 +329,8 @@ public final class ChatListHeaderComponent: Component {
                 back: (isSecondary || content.backPressed != nil) ? .back : nil,
                 leftButton: content.leftButton.map(applyOverflowInfo),
                 rightButtons: content.rightButtons.map(applyOverflowInfo),
-                backPressed: content.backPressed ?? {}
+                backPressed: content.backPressed ?? {},
+                leadingAccessory: content.leadingAccessory
             )
         }
 

@@ -1,0 +1,18 @@
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+
+swift_library(
+    name = "AgentUI",
+    srcs = glob(["Sources/**/*.swift"]),
+    deps = [
+        "//submodules/AgentCore",
+        "//submodules/AgentTools",
+        "//submodules/AppBundle",
+        "//submodules/ComponentFlow",
+        "//submodules/SSignalKit/SwiftSignalKit:SwiftSignalKit",
+        "//submodules/TelegramCore",
+        "//submodules/TelegramPresentationData",
+        "//submodules/TelegramUI/Components/GlassBackgroundComponent",
+        "//submodules/TelegramUI/Components/NavigationBarComponent",
+    ],
+    visibility = ["//submodules/ChatListUI:__pkg__"],
+)

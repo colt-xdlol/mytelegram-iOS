@@ -19,15 +19,17 @@ final class ChatListTitleComponent: Component {
     let strings: PresentationStrings
     let title: NetworkStatusTitle
     let sideContentFraction: CGFloat
+    let constrainsTitleToButtons: Bool
     let openStatusSetup: (UIView) -> Void
     let toggleIsLocked: () -> Void
 
-    init(context: AccountContext, theme: PresentationTheme, strings: PresentationStrings, title: NetworkStatusTitle, sideContentFraction: CGFloat, openStatusSetup: @escaping (UIView) -> Void, toggleIsLocked: @escaping () -> Void) {
+    init(context: AccountContext, theme: PresentationTheme, strings: PresentationStrings, title: NetworkStatusTitle, sideContentFraction: CGFloat, constrainsTitleToButtons: Bool, openStatusSetup: @escaping (UIView) -> Void, toggleIsLocked: @escaping () -> Void) {
         self.context = context
         self.theme = theme
         self.strings = strings
         self.title = title
         self.sideContentFraction = sideContentFraction
+        self.constrainsTitleToButtons = constrainsTitleToButtons
         self.openStatusSetup = openStatusSetup
         self.toggleIsLocked = toggleIsLocked
     }
@@ -45,7 +47,7 @@ final class ChatListTitleComponent: Component {
         if lhs.title != rhs.title {
             return false
         }
-        if lhs.sideContentFraction != rhs.sideContentFraction {
+        if lhs.sideContentFraction != rhs.sideContentFraction || lhs.constrainsTitleToButtons != rhs.constrainsTitleToButtons {
             return false
         }
         return true
@@ -64,7 +66,8 @@ final class ChatListTitleComponent: Component {
 
         func update(component: ChatListTitleComponent, availableSize: CGSize, state: EmptyComponentState, environment: Environment<NavigationBarTitleEnvironment>, transition: ComponentTransition) -> CGSize {
             self.component = component
-            let rightButtonsExtent = environment[NavigationBarTitleEnvironment.self].value.rightButtonsExtent
+            let titleEnvironment = environment[NavigationBarTitleEnvironment.self].value
+            let rightButtonsExtent = titleEnvironment.rightButtonsExtent
 
             var titleTransition = transition
             let titleView: ChatListTitleView
@@ -97,13 +100,25 @@ final class ChatListTitleComponent: Component {
                 self.component?.toggleIsLocked()
             }
 
-            let titleOffset: CGFloat
+            var titleOffset: CGFloat
             if component.title.activity {
                 titleOffset = 0.0
             } else {
                 titleOffset = centerContentOffsetX * component.sideContentFraction
             }
-            titleTransition.setFrame(view: titleView, frame: CGRect(origin: CGPoint(x: titleOffset, y: 0.0), size: availableSize))
+            var titleSize = availableSize
+            if component.constrainsTitleToButtons {
+                let leftBound = titleEnvironment.leftButtonsExtent + 4.0
+                let rightBound = availableSize.width - rightButtonsExtent - 4.0
+                if titleContentRect.width > rightBound - leftBound {
+                    titleSize.width = max(1.0, rightBound - leftBound)
+                    _ = titleView.updateLayoutInternal(size: titleSize, transition: transition.containedViewLayoutTransition)
+                    titleOffset = leftBound
+                } else {
+                    titleOffset = min(max(titleOffset, leftBound - titleContentRect.minX), rightBound - titleContentRect.maxX)
+                }
+            }
+            titleTransition.setFrame(view: titleView, frame: CGRect(origin: CGPoint(x: titleOffset, y: 0.0), size: titleSize))
 
             return availableSize
         }

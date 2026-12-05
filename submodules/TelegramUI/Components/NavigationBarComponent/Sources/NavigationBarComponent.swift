@@ -438,7 +438,10 @@ public final class NavigationBarComponent: Component {
 
         /// The primary content's row buttons, as wide as `NavigationBarImpl` measured them for placing a title view.
         public var primaryLeftButtonsWidth: CGFloat {
-            return self.primaryContentView?.leftButtonsWidth ?? 0.0
+            guard let content = self.primaryContentView else {
+                return 0.0
+            }
+            return content.leftButtonsWidth + content.leadingAccessoryWidth
         }
         /// The primary content's right side: every right pill and UIKit's gaps between them.
         public var primaryRightButtonsWidth: CGFloat {

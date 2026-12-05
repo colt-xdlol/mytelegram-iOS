@@ -1,4 +1,5 @@
 import Foundation
+import AgentUI
 import UIKit
 import Postbox
 import SwiftSignalKit
@@ -2891,6 +2892,29 @@ public class ChatListControllerImpl: TelegramBaseController, ChatListController 
             if self.previousItem != nil {
                 displayBackButton = true
             }
+            let agentButton: AnyComponent<NavigationButtonEnvironment>?
+            if case .chatList(.root) = self.location, primaryContext.leftButton?.id == "edit", !displayBackButton {
+                let presentationData = self.presentationData
+                agentButton = AnyComponent(AgentButton(
+                    languageCode: presentationData.strings.baseLanguageCode,
+                    accent: presentationData.theme.rootController.navigationBar.accentTextColor,
+                    opaqueBackground: presentationData.theme.list.itemBlocksBackgroundColor,
+                    open: { [weak self] source, action in
+                        guard let self, self.primaryContext?.leftButton?.id == "edit", self.secondaryContext == nil else {
+                            return
+                        }
+                        presentAgentSheet(
+                            from: self,
+                            source: source,
+                            engine: self.context.engine,
+                            presentationData: self.presentationData,
+                            action: action
+                        )
+                    }
+                ))
+            } else {
+                agentButton = nil
+            }
             primaryContent = ChatListHeaderComponent.Content(
                 title: self.plainTitle,
                 titleComponent: primaryContext.chatTitleComponent.flatMap { AnyComponent<Empty>($0) },
@@ -2903,7 +2927,8 @@ public class ChatListControllerImpl: TelegramBaseController, ChatListController 
                     }
                     self.navigationBackPressed()
                 } : nil,
-                overflowInfo: chatListHeaderOverflowInfo(strings: self.presentationData.strings)
+                overflowInfo: chatListHeaderOverflowInfo(strings: self.presentationData.strings),
+                leadingAccessory: agentButton
             )
         }
         var secondaryContent: ChatListHeaderComponent.Content?
