@@ -2893,14 +2893,14 @@ public class ChatListControllerImpl: TelegramBaseController, ChatListController 
                 displayBackButton = true
             }
             let agentButton: AnyComponent<NavigationButtonEnvironment>?
-            if case .chatList(.root) = self.location, primaryContext.leftButton?.id == "edit", !displayBackButton {
+            if case .chatList(.root) = self.location, primaryContext.leftButton?.id == AnyHashable("edit"), !displayBackButton {
                 let presentationData = self.presentationData
                 agentButton = AnyComponent(AgentButton(
                     languageCode: presentationData.strings.baseLanguageCode,
                     accent: presentationData.theme.rootController.navigationBar.accentTextColor,
                     opaqueBackground: presentationData.theme.list.itemBlocksBackgroundColor,
                     open: { [weak self] source, action in
-                        guard let self, self.primaryContext?.leftButton?.id == "edit", self.secondaryContext == nil else {
+                        guard let self, self.primaryContext?.leftButton?.id == AnyHashable("edit"), self.secondaryContext == nil else {
                             return
                         }
                         presentAgentSheet(

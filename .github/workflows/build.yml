@@ -85,7 +85,7 @@ jobs:
           set -euo pipefail
           python3 -u build-system/Make/Make.py \
             --cacheDir="$RUNNER_TEMP/telegram-bazel-cache" \
-            build \
+            build --continueOnError \
             --configurationPath=build-system/appstore-configuration.json \
             --codesigningInformationPath=build-system/fake-codesigning \
             --configuration=release_arm64 \
