@@ -3,7 +3,6 @@ import AccountContext
 import AvatarNode
 import Display
 import LocalizedPeerData
-import Postbox
 import TelegramCore
 import TelegramPresentationData
 

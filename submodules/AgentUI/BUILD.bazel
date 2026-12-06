@@ -9,7 +9,6 @@ swift_library(
         "//submodules/AvatarNode",
         "//submodules/Display",
         "//submodules/LocalizedPeerData",
-        "//submodules/Postbox",
         "//submodules/AgentCore",
         "//submodules/AgentTools",
         "//submodules/AppBundle",
