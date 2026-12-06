@@ -54,7 +54,7 @@ public final class AgentButton: Component {
         return lhs.strings == rhs.strings && lhs.accent == rhs.accent && lhs.opaqueBackground == rhs.opaqueBackground
     }
 
-    public final class View: UIButton, UIContextMenuInteractionDelegate {
+    public final class View: UIButton {
         private let artwork = UIView()
         private let glass = GlassBackgroundView(frame: .zero)
         private let icon = UIImageView(image: UIImage(systemName: "sparkles", withConfiguration: UIImage.SymbolConfiguration(pointSize: 20, weight: .semibold)))
@@ -133,7 +133,7 @@ public final class AgentButton: Component {
             self.activityDot.frame = CGRect(x: self.bounds.width - 12, y: 7, width: 6, height: 6)
         }
 
-        public func contextMenuInteraction(_ interaction: UIContextMenuInteraction, configurationForMenuAtLocation location: CGPoint) -> UIContextMenuConfiguration? {
+        public override func contextMenuInteraction(_ interaction: UIContextMenuInteraction, configurationForMenuAtLocation location: CGPoint) -> UIContextMenuConfiguration? {
             guard let component = self.component else {
                 return nil
             }

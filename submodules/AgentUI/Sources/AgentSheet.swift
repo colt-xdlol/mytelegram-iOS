@@ -299,9 +299,9 @@ private final class AgentSheet: UIViewController, UITextFieldDelegate {
         self.chatRead.set(nil)
         self.source?.setBusy(false)
         self.clear(self.result)
-        if self.sheetPresentationController?.detents.contains(where: { $0.identifier == .large }) == true {
-            self.sheetPresentationController?.animateChanges {
-                self.sheetPresentationController?.selectedDetentIdentifier = .large
+        if let sheet = self.sheetPresentationController {
+            sheet.animateChanges {
+                sheet.selectedDetentIdentifier = .large
             }
         }
 
