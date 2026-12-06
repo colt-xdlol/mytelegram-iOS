@@ -2,6 +2,7 @@ load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
 
 swift_library(
     name = "AgentCore",
+    module_name = "AgentCore",
     srcs = glob(["Sources/**/*.swift"]),
     visibility = ["//submodules/AgentUI:__pkg__", "//submodules/AgentTools:__pkg__"],
 )
