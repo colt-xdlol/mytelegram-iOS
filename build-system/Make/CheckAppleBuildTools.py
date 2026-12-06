@@ -28,7 +28,18 @@ def main():
     if not any(item.get("isAvailable") and item.get("version") == "27.1" and ".iOS-" in item.get("identifier", "") for item in runtimes):
         available = [item.get("version") for item in runtimes if item.get("isAvailable")]
         raise RuntimeError("iOS 27.1 test simulator is missing; available runtimes: " + str(available))
-    print("Metal shader compilation and iOS 27.1 simulator checks passed", flush=True)
+    device = subprocess.check_output([
+        "/usr/bin/xcrun", "simctl", "create", "AstraGram-CI-preflight",
+        "com.apple.CoreSimulator.SimDeviceType.iPhone-18-Pro",
+        "com.apple.CoreSimulator.SimRuntime.iOS-27-1"
+    ], text=True).strip()
+    try:
+        run("/usr/bin/xcrun", "simctl", "boot", device)
+        run("/usr/bin/xcrun", "simctl", "bootstatus", device, "-b", timeout=180)
+    finally:
+        subprocess.run(["/usr/bin/xcrun", "simctl", "shutdown", device], check=False)
+        run("/usr/bin/xcrun", "simctl", "delete", device)
+    print("Metal compilation and iPhone 18 Pro / iOS 27.1 simulator boot checks passed", flush=True)
 
 
 if __name__ == "__main__":

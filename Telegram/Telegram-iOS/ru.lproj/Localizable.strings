@@ -28,6 +28,32 @@
 "Agent.RateUnavailable" = "Отправка и лимиты будут доступны после подключения сервиса агента.";
 "Agent.Send" = "Отправить";
 "Agent.ChannelDraft" = "Черновик для канала";
-"Agent.ChannelEmpty" = "Введите текст поста в поле запроса.";
+"Agent.ChannelEmpty" = "Напишите текст публикации…";
 "Agent.ChannelUnavailable" = "Публикация и планирование будут доступны после подключения сервиса агента.";
 "Agent.RequestUnavailable" = "Обработка запросов будет доступна после подключения сервиса агента.";
+
+"Agent.Greeting" = "Что сделать? Например:";
+
+"Agent.ExampleChats" = "Покажи мои чаты";
+
+"Agent.ExampleBroadcast" = "Подготовь рассылку";
+
+"Agent.ExampleChannel" = "Подготовь пост для канала";
+
+"Agent.Connected" = "Подключено";
+
+"Agent.OfflineBadge" = "Офлайн-режим";
+
+"Agent.Archive" = "Архив";
+
+"Agent.ArchivedChats" = "Архивные чаты";
+
+"Agent.PrivateChat" = "Личный чат";
+
+"Agent.Group" = "Группа";
+
+"Agent.ChannelType" = "Канал";
+
+"Agent.Bot" = "Бот";
+
+"Agent.SendCount" = "Отправить в %d чатов";

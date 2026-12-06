@@ -2906,6 +2906,7 @@ public class ChatListControllerImpl: TelegramBaseController, ChatListController 
                         presentAgentSheet(
                             from: self,
                             source: source,
+                            context: self.context,
                             engine: self.context.engine,
                             presentationData: self.presentationData,
                             action: action

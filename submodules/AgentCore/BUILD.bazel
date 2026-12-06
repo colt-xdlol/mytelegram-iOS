@@ -4,5 +4,6 @@ swift_library(
     name = "AgentCore",
     module_name = "AgentCore",
     srcs = glob(["Sources/**/*.swift"]),
+    deps = ["//submodules/TelegramCore"],
     visibility = ["//submodules/AgentUI:__pkg__", "//submodules/AgentTools:__pkg__"],
 )

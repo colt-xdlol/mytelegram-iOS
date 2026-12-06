@@ -17274,6 +17274,32 @@ Error: %8$@";
 "Agent.RateUnavailable" = "Sending and rate limits will be available when the agent service is connected.";
 "Agent.Send" = "Send";
 "Agent.ChannelDraft" = "Channel draft";
-"Agent.ChannelEmpty" = "Enter post text in the request field.";
+"Agent.ChannelEmpty" = "Write a channel post…";
 "Agent.ChannelUnavailable" = "Publishing and scheduling will be available when the agent service is connected.";
 "Agent.RequestUnavailable" = "Request processing will be available when the agent service is connected.";
+
+"Agent.Greeting" = "How can I help? Try one of these:";
+
+"Agent.ExampleChats" = "Show my chats";
+
+"Agent.ExampleBroadcast" = "Prepare a broadcast";
+
+"Agent.ExampleChannel" = "Draft a channel post";
+
+"Agent.Connected" = "Connected";
+
+"Agent.OfflineBadge" = "Offline mode";
+
+"Agent.Archive" = "Archive";
+
+"Agent.ArchivedChats" = "Archived chats";
+
+"Agent.PrivateChat" = "Private chat";
+
+"Agent.Group" = "Group";
+
+"Agent.ChannelType" = "Channel";
+
+"Agent.Bot" = "Bot";
+
+"Agent.SendCount" = "Send to %d chats";

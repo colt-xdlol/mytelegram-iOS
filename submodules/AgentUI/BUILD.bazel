@@ -5,6 +5,11 @@ swift_library(
     module_name = "AgentUI",
     srcs = glob(["Sources/**/*.swift"]),
     deps = [
+        "//submodules/AccountContext",
+        "//submodules/AvatarNode",
+        "//submodules/Display",
+        "//submodules/LocalizedPeerData",
+        "//submodules/Postbox",
         "//submodules/AgentCore",
         "//submodules/AgentTools",
         "//submodules/AppBundle",

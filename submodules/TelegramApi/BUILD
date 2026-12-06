@@ -96,7 +96,7 @@ swift_library(
 
 ios_test_runner(
     name = "TelegramApiTestRunner",
-    device_type = "iPhone 17",
+    device_type = "iPhone 18 Pro",
     os_version = "27.1",
 )
 

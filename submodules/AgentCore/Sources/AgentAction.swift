@@ -1,3 +1,5 @@
+import TelegramCore
+
 public enum AgentAction: CaseIterable {
     case chats
     case broadcast
@@ -6,6 +8,6 @@ public enum AgentAction: CaseIterable {
 
 public enum AgentChatPreview: Equatable {
     case loading
-    case ready(titles: [String], hasMore: Bool)
+    case ready(peers: [EnginePeer], hasMore: Bool, hasArchive: Bool)
     case unavailable
 }
